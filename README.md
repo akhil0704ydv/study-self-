@@ -21,6 +21,9 @@ Built by **Akhil**, B.Tech CSE (1st year), ABES Institute of Technology, Ghaziab
 - Built-in PDF viewer (powered by PDF.js), star favourites, filter by semester
 - Class timetable: today's classes, next class, and one-click creation of class subjects
 - Focus timer for study sessions
+- Student tools: SGPA/CGPA calculator, attendance planner, marks target planner, scratchpad
+- Deadlines and exams tracker with day countdown
+- Installable on your phone (PWA) and works offline after the first visit
 - Voice commands and spoken replies (browser speech APIs)
 - Multiple superhero-style themes, animated arc reactor, sound effects
 - Export / import backup as a JSON file
@@ -61,6 +64,10 @@ study-shelf/
 ├── index.html
 ├── style.css
 ├── app.js
+├── extras.js
+├── tools.js
+├── sw.js
+├── manifest.json
 ├── README.md
 ├── LICENSE
 └── home.png, viewer.png, themes.png, timetable.png (screenshots)
