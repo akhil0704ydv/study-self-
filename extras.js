@@ -22,3 +22,18 @@ document.getElementById('dlA').onclick=()=>{const t=document.getElementById('dlT
 draw();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
+
+/* Install app button */
+(function(){
+const cta=document.querySelector('.lcta');if(!cta)return;
+if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone)return;
+let ev=null;
+const b=document.createElement('button');b.className='btn';b.textContent='Install app';b.style.marginLeft='8px';
+const hint=document.createElement('div');hint.className='meta';hint.style.marginTop='10px';hint.setAttribute('aria-live','polite');
+cta.append(b,hint);
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e});
+window.addEventListener('appinstalled',()=>{b.remove();hint.textContent='Installed! Open Study Shelf from your home screen.'});
+b.onclick=async()=>{
+  if(ev){ev.prompt();try{await ev.userChoice}catch(e){}ev=null;return}
+  hint.textContent='Tap the \u22EE menu in Chrome, then choose "Add to Home screen" or "Install app". (On iPhone: Share, then Add to Home Screen.)'};
+})();
