@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Akhil's Study Shelf</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Orbitron:wght@600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="boot"><div class="arc" style="--s:170px" aria-hidden="true"><i class="a-halo"></i><i class="a-ring"></i><i class="a-gap"></i><i class="a-coil"></i><i class="a-inner"></i><i class="a-core"></i><i class="a-tick"></i><i class="a-tick2"></i></div><div id="bootT"></div><div class="bar"><span></span></div></div>
+<div class="fx" aria-hidden="true"><div class="aurora"><b></b><b></b><b></b></div><div class="beam"></div><canvas id="fxc"></canvas></div>
+<header class="top"><div class="nm">Akhil</div><div class="books" id="books" role="list" aria-label="Subjects"></div><div class="shelfbar"></div></header>
+<div class="app">
+  <aside class="side">
+    <div class="hero"><div class="spines" aria-hidden="true"><i style="width:14px;height:44px;background:#2563eb"></i><i style="width:18px;height:54px;background:#16a34a"></i><i style="width:12px;height:38px;background:#d97706"></i><i style="width:16px;height:50px;background:#9333ea"></i><i style="width:13px;height:42px;background:#dc2626"></i><i style="width:18px;height:56px;background:#0891b2"></i><i style="width:12px;height:46px;background:#db2777"></i><i class="tilt" style="width:14px;height:48px;background:#65a30d"></i></div><div class="shelf"></div><div class="arcwrap"><div class="arc" aria-hidden="true"><i class="a-halo"></i><i class="a-ring"></i><i class="a-gap"></i><i class="a-coil"></i><i class="a-inner"></i><i class="a-core"></i><i class="a-tick"></i><i class="a-tick2"></i></div></div><div class="hud" style="justify-content:center;text-align:center"><div><div id="clock">--:--</div><div class="meta" id="greet"></div><div class="meta" id="pwr"></div></div></div><h1>Study Shelf</h1><p class="sub">Your college PDFs, sorted by subject.</p><div class="themes"><small>Theme</small><span class="themes" id="themes" style="margin:0"></span></div></div>
+    <div class='con' id='sched'><div class='row' style='justify-content:space-between'><b>Classes</b><select id='grp' aria-label='Your group'><option value='0'>Both groups</option><option value='1'>Group 1</option><option value='2'>Group 2</option></select></div><div id='now' aria-live='polite'></div><div class='row' id='days'></div><div id='today' style='display:grid;gap:6px'></div><button class='btn sm' id='mk'>Create class subjects</button></div>
+<div class="con"><div class="log" id="log" aria-live="polite"></div><div class="add"><input id="cmd" type="text" placeholder="Command... try: help" aria-label="Command" autocomplete="off"><button class="btn pri" id="mic" hidden aria-label="Voice command">Mic</button><button class="btn pri" id="go">Run</button></div><div class="row"><button class="btn sm" id="spk">Spoken replies: on</button><button class="btn sm" id="vtest">Test voice</button><button class="btn sm" id="sfxb">Sounds: on</button></div></div><div class="stat" id="stat"></div><div class="con"><div class="row"><b id="tdisp">00:00</b><button class="btn sm pri" id="tbtn">Start focus</button></div><div class="meta" id="tinfo">Select a subject, then start a focus session.</div></div><div class="add"><input id="newSubj" type="text" placeholder="New subject, e.g. Physics" aria-label="New subject name"><select id="newSem" aria-label="Semester"><option>Sem 1</option><option>Sem 2</option><option>Sem 3</option><option>Sem 4</option><option>Sem 5</option><option>Sem 6</option><option>Sem 7</option><option>Sem 8</option></select><button class="btn pri" id="addSubj">Add</button></div>
+    <div class="swatches" id="swatches" aria-label="Subject colour"></div>
+    <select id="semFilter" aria-label="Show semester"><option value="">All semesters</option><option>Sem 1</option><option>Sem 2</option><option>Sem 3</option><option>Sem 4</option><option>Sem 5</option><option>Sem 6</option><option>Sem 7</option><option>Sem 8</option></select><div id="subjList" class="side"></div>
+    <div class="meta" id="totals"></div><div class="row"><button class="btn sm" id="exp">Export backup</button><button class="btn sm" id="imp">Import backup</button></div><input type="file" id="impf" accept=".json,application/json" hidden>
+  </aside>
+  <main class="card main" id="main"></main>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="bar"><b id="mTitle"></b><a class="btn sm" id="mOpen" target="_blank" rel="noopener">Open in tab</a><button class="btn sm pri" id="mAsk" hidden>Ask Claude</button><button class="btn sm" id="mClose">Close</button></div>
+  <div id="pdfBox" aria-label="PDF viewer"></div>
+  <div id="askp"><div class="row"><button class="btn sm" data-q="Summarize this PDF in clear bullet points, with the main topics and any key definitions or formulas.">Summarize</button><button class="btn sm" data-q="List the 8 most important points to remember for an exam, with page numbers.">Key points</button><button class="btn sm" data-q="Explain the main idea of this PDF in simple words, as if to a beginner, with one example.">Explain simply</button></div><div id="askOut" aria-live="polite"></div><div class="add"><input id="askQ" type="text" placeholder="Ask about this PDF..." aria-label="Question" autocomplete="off"><button class="btn pri" id="askGo">Ask</button><button class="btn" id="askStop" hidden>Stop</button></div></div>
+</div>
+<canvas id="tfx"></canvas><div id="glow"></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="picker" accept="application/pdf,.pdf" multiple hidden>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

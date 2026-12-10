@@ -1,1 +1,82 @@
-# study-self-
+# Study Shelf
+
+A browser-based PDF organizer for college students. Keep all your notes, assignments, past papers and textbooks sorted **subject by subject**, shown as a shelf of books, with an Iron Man / Jarvis-style HUD.
+
+Built by **Akhil**, B.Tech CSE (1st year), ABES Institute of Technology, Ghaziabad. Built with the help of Claude (Anthropic).
+
+## Screenshots
+
+| Home shelf | PDF viewer |
+|:---:|:---:|
+| ![Home shelf](home.png) | ![PDF viewer](viewer.png) |
+
+| Themes | Class timetable |
+|:---:|:---:|
+| ![Themes](themes.png) | ![Class timetable](timetable.png) |
+
+## Features
+
+- Organize PDFs by subject and semester, with colour-coded subject books
+- Tag files by type: Notes, Assignment, Past paper, Textbook, Slides, Lab
+- Built-in PDF viewer (powered by PDF.js), star favourites, filter by semester
+- Class timetable: today's classes, next class, and one-click creation of class subjects
+- Focus timer for study sessions
+- Voice commands and spoken replies (browser speech APIs)
+- Multiple superhero-style themes, animated arc reactor, sound effects
+- Export / import backup as a JSON file
+- Works offline-first: all PDFs are stored **in your own browser** (IndexedDB). Nothing is uploaded to any server.
+
+## Run it
+
+No build step needed.
+
+1. Download or clone this repository
+2. Open `index.html` in Chrome (or any modern browser)
+
+Or serve it locally:
+
+```bash
+python3 -m http.server 8000
+# then open http://localhost:8000
+```
+
+## Host it free (GitHub Pages)
+
+1. Push this folder to a GitHub repository
+2. Go to **Settings -> Pages**
+3. Under **Branch**, choose `main` and `/ (root)`, then Save
+4. Your app will be live at `https://<your-username>.github.io/<repo-name>/`
+
+## Tech stack
+
+- HTML, CSS, vanilla JavaScript (no framework)
+- [PDF.js](https://mozilla.github.io/pdf.js/) for PDF rendering
+- IndexedDB and localStorage for storage
+- Web Speech and Web Audio APIs for voice and sound
+
+## Project structure
+
+```
+study-shelf/
+├── index.html
+├── style.css
+├── app.js
+├── README.md
+├── LICENSE
+└── home.png, viewer.png, themes.png, timetable.png (screenshots)
+```
+
+## Notes
+
+- Your PDFs live only in the browser you used to add them. Use **Export backup** to move them to another device.
+- The "Ask Claude about a PDF" button only appears when the app runs inside Claude. On GitHub Pages it stays hidden.
+
+## Roadmap
+
+- Edit the timetable inside the app
+- Search inside PDFs
+- Add your own AI question-answering using your own API key
+
+## License
+
+MIT, see [LICENSE](LICENSE).
