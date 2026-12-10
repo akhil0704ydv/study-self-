@@ -253,3 +253,31 @@ input[type=text],input[type=search],select{font-size:16px;padding:11px 12px}
 :root[data-pal] :is(h1,.nm){background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:var(--accent)!important;filter:none!important;text-shadow:none!important}
 h1{color:var(--ink)}
 :root[data-pal] h1{color:var(--ink)!important}
+
+/* ---- Professional polish ---- */
+html{scroll-behavior:smooth}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:6px}
+.landing{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:28px 16px 8px;text-align:center}
+.lpill{display:inline-block;font-family:'Orbitron',system-ui,sans-serif;font-size:11px;letter-spacing:.14em;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:6px 12px;margin-bottom:14px}
+.landing h2{font-size:clamp(26px,6vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.03em;margin:0 auto 12px;max-width:720px}
+.landing p{color:var(--mute);font-size:16px;max-width:620px;margin:0 auto 16px}
+.lfeat{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:18px}
+.lfeat span{font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px}
+.lcta .btn{padding:12px 28px;font-size:16px;border-radius:12px}
+.tools{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:0}
+.tools>summary{cursor:pointer;padding:12px 14px;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.tools>summary::-webkit-details-marker{display:none}
+.tools>summary:after{content:'+';font-size:18px;color:var(--mute)}
+.tools[open]>summary:after{content:'\2212'}
+.tools>.con{border:0;border-top:1px solid var(--line);border-radius:0 0 12px 12px}
+.foot{position:relative;z-index:1;text-align:center;color:var(--mute);font-size:13px;padding:24px 16px 32px}
+.btn{transition:transform .12s ease,box-shadow .12s ease}
+.btn:active{transform:scale(.97)}
+@media(max-width:759px){
+  .app{padding:12px;gap:14px}
+  .btn,.btn.sm{min-height:44px}
+  .landing{padding:20px 14px 4px}
+  .landing h2{font-size:28px}
+  h1{font-size:24px}
+  .fx .beam{display:none}
+}
