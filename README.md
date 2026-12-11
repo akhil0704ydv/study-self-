@@ -22,6 +22,8 @@ Built by **Akhil**, B.Tech CSE (1st year), ABES Institute of Technology, Ghaziab
 - Class timetable: today's classes, next class, and one-click creation of class subjects
 - Focus timer for study sessions
 - Student tools: SGPA/CGPA calculator, attendance planner, marks target planner, scratchpad
+- Edit PDF: add text, draw, highlight and white-out on any page, then save
+- PDF tools: merge, extract/delete pages, rotate, images to PDF, text to PDF (all in your browser)
 - Deadlines and exams tracker with day countdown
 - Installable on your phone (PWA) and works offline after the first visit
 - Voice commands and spoken replies (browser speech APIs)
@@ -66,12 +68,24 @@ study-shelf/
 ├── app.js
 ├── extras.js
 ├── tools.js
+├── pdftools.js
+├── editpdf.js
+├── SECURITY.md
 ├── sw.js
 ├── manifest.json
 ├── README.md
 ├── LICENSE
 └── home.png, viewer.png, themes.png, timetable.png (screenshots)
 ```
+
+## Security and privacy
+
+- Your PDFs and data stay in your own browser. Nothing is sent to a server.
+- A Content Security Policy limits which scripts, fonts and files the page may load.
+- Backup files are checked and cleaned before import, so a bad backup cannot inject code.
+- Libraries load from cdnjs at fixed versions. Voice commands use your browser's speech service, which may send audio to your browser vendor.
+- Do not put passwords, API keys or private documents in this repository.
+- See [SECURITY.md](SECURITY.md) to report a problem.
 
 ## Notes
 

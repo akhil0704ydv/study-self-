@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data: blob:; img-src 'self' data: blob:; connect-src 'self' https://cdnjs.cloudflare.com data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com; manifest-src 'self'; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Akhil's Study Shelf</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Orbitron:wght@600;800&display=swap">
@@ -12,7 +14,7 @@
 <div id="boot"><div class="arc" style="--s:170px" aria-hidden="true"><i class="a-halo"></i><i class="a-ring"></i><i class="a-gap"></i><i class="a-coil"></i><i class="a-inner"></i><i class="a-core"></i><i class="a-tick"></i><i class="a-tick2"></i></div><div id="bootT"></div><div class="bar"><span></span></div></div>
 <div class="fx" aria-hidden="true"><div class="aurora"><b></b><b></b><b></b></div><div class="beam"></div><canvas id="fxc"></canvas></div>
 <header class="top"><div class="nm">Akhil</div><div class="books" id="books" role="list" aria-label="Subjects"></div><div class="shelfbar"></div></header>
-<section class="landing" aria-label="About Study Shelf"><div class="lpill">STUDY SHELF · FOR B.TECH STUDENTS</div><h2>All your college PDFs. One smart shelf.</h2><p>Sort notes, assignments and past papers by subject, read them in the built-in viewer, and see today's classes at a glance. Everything stays private in your own browser.</p><div class="lfeat"><span>Subject shelf</span><span>PDF viewer</span><span>Class timetable</span><span>Focus timer</span><span>Voice commands</span></div><div class="lcta"><button class="btn pri" onclick="document.getElementById('appstart').scrollIntoView({behavior:'smooth'})">Get started</button></div></section>
+<section class="landing" aria-label="About Study Shelf"><div class="lpill">STUDY SHELF · FOR B.TECH STUDENTS</div><h2>All your college PDFs. One smart shelf.</h2><p>Sort notes, assignments and past papers by subject, read them in the built-in viewer, and see today's classes at a glance. Everything stays private in your own browser.</p><div class="lfeat"><span>Subject shelf</span><span>PDF viewer</span><span>Class timetable</span><span>Focus timer</span><span>Voice commands</span></div><div class="lcta"><button class="btn pri" id="getStarted">Get started</button></div></section>
 <div class="app" id="appstart">
   <aside class="side">
     <div class="hero"><div class="spines" aria-hidden="true"><i style="width:14px;height:44px;background:#2563eb"></i><i style="width:18px;height:54px;background:#16a34a"></i><i style="width:12px;height:38px;background:#d97706"></i><i style="width:16px;height:50px;background:#9333ea"></i><i style="width:13px;height:42px;background:#dc2626"></i><i style="width:18px;height:56px;background:#0891b2"></i><i style="width:12px;height:46px;background:#db2777"></i><i class="tilt" style="width:14px;height:48px;background:#65a30d"></i></div><div class="shelf"></div><div class="arcwrap"><div class="arc" aria-hidden="true"><i class="a-halo"></i><i class="a-ring"></i><i class="a-gap"></i><i class="a-coil"></i><i class="a-inner"></i><i class="a-core"></i><i class="a-tick"></i><i class="a-tick2"></i></div></div><div class="hud" style="justify-content:center;text-align:center"><div><div id="clock">--:--</div><div class="meta" id="greet"></div><div class="meta" id="pwr"></div></div></div><h1>Study Shelf</h1><p class="sub">Your college PDFs, sorted by subject.</p><div class="themes"><small>Theme</small><span class="themes" id="themes" style="margin:0"></span></div></div>
@@ -39,5 +41,8 @@
 <script src="app.js"></script>
 <script src="extras.js"></script>
 <script src="tools.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="pdftools.js"></script>
+<script src="editpdf.js"></script>
 </body>
 </html>

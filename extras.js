@@ -1,4 +1,10 @@
 (function(){
+if(window.top!==window.self){document.documentElement.style.display='none'}
+const g=document.getElementById('getStarted');
+if(g)g.addEventListener('click',()=>{const t=document.getElementById('appstart');if(t)t.scrollIntoView({behavior:'smooth'})});
+})();
+
+(function(){
 const KEY='ss-deadlines';let L=[];
 try{L=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(L))}catch(e){}};

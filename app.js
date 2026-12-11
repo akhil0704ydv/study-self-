@@ -150,11 +150,16 @@ $('exp').onclick=async()=>{
 $('imp').onclick=()=>$('impf').click();
 $('impf').onchange=async e=>{
   const file=e.target.files[0];e.target.value='';if(!file)return;
-  try{const d=JSON.parse(await file.text());let n=0;
-  d.subjects.forEach(s=>{if(!subjects.some(x=>x.id===s.id)){subjects.push(s);put('subjects',s)}});
-  d.files.forEach(m=>{if(files.some(x=>x.id===m.id))return;
-    const bin=atob(m.data),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
-    const {data,...rest}=m;const rec={...rest,blob:new Blob([u],{type:'application/pdf'})};files.push(rec);put('files',rec);n++});
+  try{if(file.size>200*1024*1024)throw 0;const d=JSON.parse(await file.text());let n=0;
+  const ID=/^[A-Za-z0-9_-]{1,40}$/,COL=/^#[0-9a-fA-F]{6}$/,SEM=/^Sem [1-8]$/,BAD=['__proto__','constructor','prototype'];
+  const nums=o=>{const r={};Object.keys(o).forEach(k=>{if(!BAD.includes(k)&&((typeof o[k]==='number'&&isFinite(o[k]))||typeof o[k]==='boolean'))r[k]=o[k]});return r};
+  if(!Array.isArray(d.subjects)||!Array.isArray(d.files)||d.files.length>2000)throw 0;
+  d.subjects.slice(0,500).forEach(x=>{if(!x||typeof x!=='object'||!ID.test(x.id)||subjects.some(y=>y.id===x.id))return;
+    const s={...nums(x),id:x.id,name:String(x.name||'Subject').slice(0,80),color:COL.test(x.color)?x.color:COLORS[0],sem:SEM.test(x.sem)?x.sem:'Sem 1'};subjects.push(s);put('subjects',s)});
+  d.files.forEach(m=>{if(!m||typeof m!=='object'||!ID.test(m.id)||files.some(x=>x.id===m.id)||typeof m.data!=='string')return;
+    const bin=atob(m.data),u=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);
+    const rec={...nums(m),id:m.id,subjectId:ID.test(m.subjectId)?m.subjectId:'',name:String(m.name||'file').slice(0,200),type:TYPES.includes(m.type)?m.type:'Other',size:u.length,blob:new Blob([u],{type:'application/pdf'})};
+    rec.added=Number.isFinite(m.added)?m.added:Date.now();files.push(rec);put('files',rec);n++});
   if(!cur&&subjects[0])cur=subjects[0].id;
   toast(n+' PDFs restored');render()}catch(err){toast('That is not a Study Shelf backup')}
 };
