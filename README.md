@@ -22,6 +22,8 @@ Built by **Akhil**, B.Tech CSE (1st year), ABES Institute of Technology, Ghaziab
 - Class timetable: today's classes, next class, and one-click creation of class subjects
 - Focus timer for study sessions
 - Student tools: SGPA/CGPA calculator, attendance planner, marks target planner, scratchpad
+- More tools: word counter, text cleaner, JSON formatter, Base64, hash and password generators, image compressor, unit converter, PDF to images, PDF to text, page numbers and watermark, QR code maker, PDF compressor
+- Tool search with pinned favourites, so any tool is one tap away
 - Edit PDF: add text, draw, highlight and white-out on any page, then save
 - PDF tools: merge, extract/delete pages, rotate, images to PDF, text to PDF (all in your browser)
 - Deadlines and exams tracker with day countdown
@@ -70,6 +72,9 @@ study-shelf/
 ├── tools.js
 ├── pdftools.js
 ├── editpdf.js
+├── moretools.js
+├── qr.js
+├── home.js
 ├── SECURITY.md
 ├── sw.js
 ├── manifest.json

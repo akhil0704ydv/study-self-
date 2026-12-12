@@ -299,3 +299,19 @@ body{background:var(--bg)}
 .lcta .meta{flex-basis:100%;margin-top:2px!important}
 .foot{text-align:left;max-width:1000px;margin:0 auto;padding:20px 16px 28px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Tool launcher and info */
+.launch,.info{max-width:1000px;margin:0 auto;padding:14px 16px 4px;position:relative;z-index:1}
+.launch h2,.info h2{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:18px;font-weight:700;margin:0 0 8px}
+.launch input{width:100%;box-sizing:border-box;margin-bottom:10px}
+.tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.tool{display:flex;border:1px solid var(--line);border-radius:8px;background:var(--panel);overflow:hidden}
+.tgo{flex:1;text-align:left;background:none;border:0;padding:10px 12px;color:var(--ink);font:inherit;min-height:44px}
+.tgo b{display:block;font-size:15px}
+.tgo span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.tpin{width:44px;background:none;border:0;border-left:1px solid var(--line);color:var(--mute);font-size:18px}
+.tpin[aria-pressed="true"]{color:var(--accent)}
+.info{padding-top:22px}
+.info details{border-top:1px solid var(--line)}
+.info summary{cursor:pointer;padding:12px 0;font-weight:600}
+.info p{margin:0 0 12px;color:var(--mute);max-width:60ch;line-height:1.5}
