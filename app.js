@@ -387,7 +387,7 @@ function renderSched(){const el=$('today');if(!el)return;
     return `<div class='cls ${live?'cur':''}${nxt?' nx':''}'><span class='tm'>${t12(c.s)}<br>${t12(c.e)}</span><span class='nm2'>${esc(CRS[c.k][0])} <small style='display:inline'>${c.kind}${c.g?' - Group '+c.g:''}</small></span><small>${esc(c.r)} - ${esc(CRS[c.k][2])}${s?` - <a href='#' data-os='${s.id}'>Open materials</a>`:''}</small></div>`}).join(''):'<div class="meta">No classes this day.</div>';
   const lv=n.cur||(n.nx&&!n.later&&n.nx.s-mn<=10?n.nx:null),ns=lv?subjFor(lv.k):null,id=ns?ns.id:null;
   if(id!==liveSid){liveSid=id;renderBooks()}}
-$('sched').addEventListener('click',e=>{const d=e.target.closest('[data-d]');if(d){selDay=+d.dataset.d;renderSched();return}
+$('schedCard').addEventListener('click',e=>{const d=e.target.closest('[data-d]');if(d){selDay=+d.dataset.d;renderSched();return}
   const o=e.target.closest('[data-os]');if(o){e.preventDefault();cur=o.dataset.os;q='';render();const s=subjects.find(x=>x.id===cur);say('Opening '+(s?s.name:'subject')+'.');$('main').scrollIntoView({behavior:'smooth',block:'start'})}});
 $('grp').onchange=e=>{grpSel=+e.target.value;try{localStorage.setItem('ss-grp',grpSel)}catch(x){}renderSched()};
 $('mk').onclick=()=>{let n=0;const map=SM();
