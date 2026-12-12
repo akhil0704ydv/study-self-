@@ -303,8 +303,9 @@ $('vtest').onclick=()=>{const was=talk;talk=true;speak('Good '+(new Date().getHo
   document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const down=e.buttons>0;if(down)set(e);if(down&&Math.random()<.6){S.push({x:tp.x,y:tp.y,vx:(Math.random()-.5)*dpr,vy:(Math.random()-.5)*dpr,l:.7,r:1.3*dpr,c:col()});start()}});
   ['pointerup','pointercancel'].forEach(n=>document.addEventListener(n,()=>{tp.on=false;gl.style.opacity=0}));
 })();
-function renderBooks(){const b=$('books');if(!b)return;const sl=b.scrollLeft;
-  if(!subjects.length){b.innerHTML='<span class="meta" style="padding:30px 6px">Add a subject below and it appears here as a book.</span>';return}
+function renderBooks(){const b=$('books');if(!b)return;const sl=b.scrollLeft,shelf=b.nextElementSibling;
+  if(!subjects.length){b.innerHTML='';b.classList.add('is-empty');if(shelf)shelf.hidden=true;return}
+  b.classList.remove('is-empty');if(shelf)shelf.hidden=false;
   const hs=s=>{let x=0;for(const c of s.id)x=(x*31+c.charCodeAt(0))%97;return x};
   b.innerHTML=[{id:'all',name:'All',color:'#64748b'}].concat(subjects).map(s=>{const n=s.id==='all'?files.length:files.filter(f=>f.subjectId===s.id).length,ht=84+(hs(s)%5)*9;
     return `<button class="book ${cur===s.id?'on':''}${liveSid===s.id?' live':''}" role="listitem" data-b="${s.id}" style="height:${ht}px;width:${34+Math.min(n,8)*3}px;background:${s.color}" title="${esc(s.name)}: ${n} PDF${n===1?'':'s'}" aria-label="Open ${esc(s.name)}">${esc(s.name)}</button>`}).join('');
