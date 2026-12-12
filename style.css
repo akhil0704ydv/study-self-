@@ -359,3 +359,41 @@ details.tools > .con { border: 0; border-top: 1px solid var(--line); border-radi
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+
+/* Installed-app layout: keep the PWA phone-first even when WebView reports
+   a wider CSS viewport. Normal browser pages retain the website layout. */
+@media (display-mode: standalone) and (max-width: 1024px) {
+  html, body { width: 100%; min-width: 0; overflow-x: hidden; }
+  body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  .top, .ss-hub, .launch, .app, .info, .foot {
+    width: 100%; max-width: none; margin-left: 0; margin-right: 0;
+  }
+  .top { padding: 12px 14px 0; }
+  .nm { font-size: clamp(20px, 5vw, 26px); }
+  .books { min-height: 78px; padding-top: 10px; }
+  .ss-hub { padding: 12px 14px 6px; gap: 12px; }
+  .ss-lead { font-size: 14px; }
+  .arcwrap { padding: 18px 0 14px; }
+  .arc { --s: 104px; }
+  .launch { padding: 12px 14px 4px; }
+  .tl { grid-template-columns: minmax(0, 1fr); }
+  .app {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px;
+    padding: 10px 12px 18px;
+  }
+  .side { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
+  .main { width: 100%; min-width: 0; padding: 14px; }
+  .con, .card, .file, .tools, .row { min-width: 0; }
+  .add { flex-wrap: wrap; }
+  .add input { min-width: 0; }
+  .ss-bottom-nav {
+    left: 0; right: 0; bottom: 0; max-width: none;
+    border-radius: 16px 16px 0 0;
+    padding: 7px 5px calc(7px + env(safe-area-inset-bottom, 0px));
+  }
+  .ss-nav-item { flex: 1; min-width: 0; padding: 7px 4px; }
+  .info, .foot { display: none; }
+}
