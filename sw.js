@@ -1,4 +1,5 @@
-const C = 'study-shelf-v24';
+const C = 'study-shelf-v25';
+const PREFIX = 'study-shelf-';
 const A = [
   './',
   'index.html',
@@ -16,31 +17,59 @@ const A = [
   'icon-512.png'
 ];
 
-self.addEventListener('install', e => {
-  e.waitUntil(
-    caches.open(C).then(c => Promise.allSettled(A.map(u => c.add(u))))
-  );
-  self.skipWaiting();
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    try {
+      const cache = await caches.open(C);
+      // Install only when the complete app shell is available offline.
+      await cache.addAll(A);
+      await self.skipWaiting();
+    } catch (error) {
+      // Do not leave a partial cache that could be mistaken for a valid release.
+      await caches.delete(C);
+      throw error;
+    }
+  })());
 });
 
-self.addEventListener('activate', e => {
-  e.waitUntil(
-    caches.keys().then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x))))
-  );
-  self.clients.claim();
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys
+      .filter(key => key.startsWith(PREFIX) && key !== C)
+      .map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
 
-self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return;
-  e.respondWith(
-    fetch(e.request)
-      .then(r => {
-        if (r.ok && e.request.url.startsWith(self.location.origin)) {
-          const copy = r.clone();
-          caches.open(C).then(c => c.put(e.request, copy));
-        }
-        return r;
-      })
-      .catch(() => caches.match(e.request, { ignoreSearch: true }))
-  );
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+
+  const scope = new URL(self.registration.scope);
+  const url = new URL(request.url);
+  // Cache only this app's own origin and path; CacheStorage is shared by the
+  // whole origin, so unrelated apps must never be read, overwritten or deleted.
+  if (url.origin !== scope.origin || !url.pathname.startsWith(scope.pathname)) return;
+
+  event.respondWith((async () => {
+    try {
+      const response = await fetch(request);
+      if (response.ok && response.type !== 'opaque') {
+        const cache = await caches.open(C);
+        event.waitUntil(cache.put(request, response.clone()));
+      }
+      return response;
+    } catch (error) {
+      const cache = await caches.open(C);
+      const cached = await cache.match(request, { ignoreSearch: true });
+      if (cached) return cached;
+
+      if (request.mode === 'navigate') {
+        const shell = await cache.match(new URL('index.html', scope).href);
+        if (shell) return shell;
+      }
+      return Response.error();
+    }
+  })());
 });
