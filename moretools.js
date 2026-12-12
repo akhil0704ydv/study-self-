@@ -18,7 +18,19 @@ const btn=(t,f,pri)=>{const b=el('button','btn'+(pri?' pri':''));b.textContent=t
 const row=(...c)=>{const r=el('div','add');c.forEach(x=>r.appendChild(x));return r};
 const fileIn=(accept,label)=>{const w=el('label','meta');w.textContent=label;const i=el('input');i.type='file';i.accept=accept;i.style.cssText='display:block;margin-top:4px;max-width:100%';w.appendChild(i);return [w,i]};
 const copyBtn=x=>btn('Copy',async()=>{await navigator.clipboard.writeText(x.value);out.textContent='Copied.'});
-const range=(s,n)=>{const o=new Set();s.split(',').forEach(p=>{p=p.trim();let m;if(m=p.match(/^(\d+)\s*-\s*(\d+)$/)){for(let i=+m[1];i<=+m[2];i++)if(i>=1&&i<=n)o.add(i-1)}else if(/^\d+$/.test(p)&&+p>=1&&+p<=n)o.add(+p-1)});return [...o].sort((x,y)=>x-y)};
+function range(s,n){
+  const out=new Set();
+  if(!Number.isInteger(n)||n<1||!s.trim())return null;
+  for(const raw of s.split(',')){
+    const part=raw.trim();
+    const match=part.match(/^(\d+)(?:\s*-\s*(\d+))?$/);
+    if(!match)return null;
+    const first=Number(match[1]),last=match[2]?Number(match[2]):first;
+    if(first<1||last<first||last>n)return null;
+    for(let page=first;page<=last;page++)out.add(page-1);
+  }
+  return [...out].sort((a,b)=>a-b);
+};
 const pdfDoc=async f=>{if(!window.pdfjsLib)throw new Error('viewer not loaded');return pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise};
 const mono=h=>{h.readOnly=true;h.style.fontFamily='ui-monospace,monospace';return h};
 const T={
@@ -40,10 +52,10 @@ im(){const [w,i]=fileIn('image/*','Choose an image:'),f=el('select'),q=inp('Qual
 un(){const U={Length:{m:1,km:1000,cm:.01,mm:.001,inch:.0254,foot:.3048,mile:1609.344},Mass:{kg:1,g:.001,pound:.45359237,ounce:.028349523},Data:{B:1,KB:1024,MB:1048576,GB:1073741824},Speed:{'m/s':1,'km/h':1/3.6,mph:.44704},Area:{'sq m':1,'sq cm':.0001,'sq ft':.09290304,acre:4046.8564224,hectare:10000},Temperature:{Celsius:0,Fahrenheit:0,Kelvin:0}};
   const c=el('select'),f=el('select'),t=el('select'),v=inp('Value',1,'number');[c,f,t].forEach(s=>s.setAttribute('aria-label','Unit'));Object.keys(U).forEach(k=>{const o=el('option');o.textContent=k;c.appendChild(o)});
   const fill=()=>{[f,t].forEach(s=>{s.textContent='';Object.keys(U[c.value]).forEach(k=>{const o=el('option');o.textContent=k;s.appendChild(o)})});t.selectedIndex=1},o=out;
-  const calc=()=>{const x=num(v.value);if(isNaN(x)){o.textContent='';return}let r;if(c.value==='Temperature'){const k=f.value==='Celsius'?x+273.15:f.value==='Fahrenheit'?(x-32)*5/9+273.15:x;r=t.value==='Celsius'?k-273.15:t.value==='Fahrenheit'?(k-273.15)*9/5+32:k}else r=x*U[c.value][f.value]/U[c.value][t.value];o.textContent=x+' '+f.value+' = '+(+r.toPrecision(8))+' '+t.value};
+  const calc=()=>{const x=num(v.value);if(!Number.isFinite(x)){o.textContent='Enter a valid number.';return}let r;if(c.value==='Temperature'){const k=f.value==='Celsius'?x+273.15:f.value==='Fahrenheit'?(x-32)*5/9+273.15:x;if(k<0){o.textContent='Temperature cannot be below absolute zero (-273.15 °C).';return}r=t.value==='Celsius'?k-273.15:t.value==='Fahrenheit'?(k-273.15)*9/5+32:k}else r=x*U[c.value][f.value]/U[c.value][t.value];o.textContent=x+' '+f.value+' = '+(+r.toPrecision(8))+' '+t.value};
   c.onchange=()=>{fill();calc()};[f,t,v].forEach(e=>{e.oninput=calc;e.onchange=calc});fill();calc();return [c,row(v,f),t]},
 p2i(){const [w,i]=fileIn('application/pdf,.pdf','Choose a PDF:'),r=inp('Pages, e.g. 1-3 (max 20)','1');
-  return [w,r,btn('Convert to images',async()=>{clearRes();if(!i.files[0]){out.textContent='Choose a PDF first.';return}const d=await pdfDoc(i.files[0]),sel=range(r.value||'1',d.numPages).slice(0,20);if(!sel.length){out.textContent='Enter valid page numbers (1 to '+d.numPages+').';return}
+  return [w,r,btn('Convert to images',async()=>{clearRes();if(!i.files[0]){out.textContent='Choose a PDF first.';return}const d=await pdfDoc(i.files[0]),sel=range(r.value||'1',d.numPages);if(!sel||!sel.length){out.textContent='Enter valid page ranges within 1 to '+d.numPages+' (for example, 1-3,5).';return}if(sel.length>20){out.textContent='Select no more than 20 pages at a time.';return}
     for(const k of sel){out.textContent='Page '+(k+1)+'...';const pg=await d.getPage(k+1),vp=pg.getViewport({scale:2}),c=el('canvas');c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;res(await new Promise(z=>c.toBlob(z,'image/png')),'page-'+(k+1)+'.png')}out.textContent='Done: '+sel.length+' image(s).'},1)]},
 p2t(){const [w,i]=fileIn('application/pdf,.pdf','Choose a PDF:');
   return [w,btn('Extract text',async()=>{clearRes();if(!i.files[0]){out.textContent='Choose a PDF first.';return}const d=await pdfDoc(i.files[0]);let t='';for(let k=1;k<=d.numPages;k++){const c=await(await d.getPage(k)).getTextContent();t+=c.items.map(x=>x.str).join(' ')+'\n\n'}
