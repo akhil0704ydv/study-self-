@@ -46,9 +46,21 @@ pw(){const n=inp('Length (8 to 64)',16,'number'),s=el('select'),h=mono(inp('Pass
   return [row(n,s),btn('Generate',()=>{const L=Math.min(64,Math.max(8,Math.floor(num(n.value))||16)),cs='abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'+(s.value==='b'?'!@#$%^&*()-_=+?':''),m=Math.floor(4294967296/cs.length)*cs.length,u=new Uint32Array(1);let r='';while(r.length<L){crypto.getRandomValues(u);if(u[0]<m)r+=cs[u[0]%cs.length]}h.value=r;out.textContent='Made on this device and not saved anywhere.'},1),h,copyBtn(h)]},
 im(){const [w,i]=fileIn('image/*','Choose an image:'),f=el('select'),q=inp('Quality 10-100',80,'number'),mw=inp('Max width in px (blank keeps size)',null,'number');f.setAttribute('aria-label','Format');f.innerHTML='<option value="image/jpeg">JPEG (smallest for photos)</option><option value="image/webp">WebP</option><option value="image/png">PNG</option>';
   return [w,row(f,q),mw,btn('Convert',async()=>{clearRes();const file=i.files[0];if(!file){out.textContent='Choose an image first.';return}
-    const bm=await createImageBitmap(file),m=num(mw.value),sc=m>0&&bm.width>m?m/bm.width:1,c=el('canvas');c.width=Math.round(bm.width*sc);c.height=Math.round(bm.height*sc);const g=c.getContext('2d');if(f.value==='image/jpeg'){g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height)}g.drawImage(bm,0,0,c.width,c.height);
-    const b=await new Promise(r=>c.toBlob(r,f.value,Math.min(1,Math.max(.1,(num(q.value)||80)/100))));if(!b)throw new Error('this format is not supported here');
-    res(b,'image.'+{'image/jpeg':'jpg','image/webp':'webp','image/png':'png'}[f.value]);out.textContent='Before '+Math.round(file.size/1024)+' KB, after '+Math.round(b.size/1024)+' KB, '+c.width+' x '+c.height+' px.'},1)]},
+    const bm=await createImageBitmap(file);let c=null;
+    try{
+      const rawMax=mw.value.trim(),maxWidth=rawMax===''?0:Number(rawMax),quality=q.value.trim()===''?80:Number(q.value);
+      if(rawMax!==''&&(!Number.isFinite(maxWidth)||maxWidth<1))throw new Error('Enter a valid maximum width, or leave it blank.');
+      if(!Number.isFinite(quality)||quality<10||quality>100)throw new Error('Quality must be between 10 and 100.');
+      if(bm.width>8192||bm.height>8192||bm.width*bm.height>40000000)throw new Error('This image is too large to process safely (limit: 40 megapixels and 8192 px per side).');
+      const sc=maxWidth>0&&bm.width>maxWidth?maxWidth/bm.width:1;
+      const width=Math.max(1,Math.round(bm.width*sc)),height=Math.max(1,Math.round(bm.height*sc));
+      if(width*height>40000000)throw new Error('The resized image is still too large to process.');
+      c=el('canvas');c.width=width;c.height=height;const g=c.getContext('2d');
+      if(!g)throw new Error('Could not create an image canvas on this device.');
+      if(f.value==='image/jpeg'){g.fillStyle='#fff';g.fillRect(0,0,width,height)}g.drawImage(bm,0,0,width,height);
+      const b=await new Promise(r=>c.toBlob(r,f.value,quality/100));if(!b)throw new Error('this format is not supported here');
+      res(b,'image.'+{'image/jpeg':'jpg','image/webp':'webp','image/png':'png'}[f.value]);out.textContent='Before '+Math.round(file.size/1024)+' KB, after '+Math.round(b.size/1024)+' KB, '+width+' x '+height+' px.';
+    }finally{bm.close();if(c){c.width=0;c.height=0}}},1)]},
 un(){const U={Length:{m:1,km:1000,cm:.01,mm:.001,inch:.0254,foot:.3048,mile:1609.344},Mass:{kg:1,g:.001,pound:.45359237,ounce:.028349523},Data:{B:1,KB:1024,MB:1048576,GB:1073741824},Speed:{'m/s':1,'km/h':1/3.6,mph:.44704},Area:{'sq m':1,'sq cm':.0001,'sq ft':.09290304,acre:4046.8564224,hectare:10000},Temperature:{Celsius:0,Fahrenheit:0,Kelvin:0}};
   const c=el('select'),f=el('select'),t=el('select'),v=inp('Value',1,'number');[c,f,t].forEach(s=>s.setAttribute('aria-label','Unit'));Object.keys(U).forEach(k=>{const o=el('option');o.textContent=k;c.appendChild(o)});
   const fill=()=>{[f,t].forEach(s=>{s.textContent='';Object.keys(U[c.value]).forEach(k=>{const o=el('option');o.textContent=k;s.appendChild(o)})});t.selectedIndex=1},o=out;
