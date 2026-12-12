@@ -83,6 +83,9 @@ button { cursor: pointer; }
 .nm { font-family: Orbitron, 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 28px; letter-spacing: .04em; line-height: 1.1; color: var(--accent); }
 .books { display: flex; align-items: flex-end; gap: 6px; overflow-x: auto; overflow-y: hidden; padding: 14px 6px 0; min-height: 110px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .books::-webkit-scrollbar { display: none; }
+/* Do not reserve an empty subject-shelf block before the home title. */
+.books.is-empty { display: none; }
+.books.is-empty + .shelfbar, .shelfbar[hidden] { display: none; }
 .book {
   flex: none;
   border: 0;
