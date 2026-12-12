@@ -107,6 +107,8 @@ button { cursor: pointer; }
 .shelfbar { height: 8px; background: var(--accent); border-radius: 3px; }
 
 .ss-hub { padding: 16px 16px 8px; display: grid; gap: 16px; }
+.ss-status-row { justify-content: center; align-items: center; gap: 18px; min-height: 24px; margin-top: -6px; }
+.ss-reactor { padding: 8px 0 4px; }
 .ss-lead { color: var(--mute); font-size: 16px; line-height: 1.45; margin: 0; max-width: 56ch; }
 .ss-coffee-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
@@ -525,10 +527,11 @@ html.ss-mobile-layout .ss-reactor {
   justify-content: center;
   align-items: center;
   width: 100%;
-  min-height: 132px;
-  padding: 14px 0;
+  min-height: 0;
+  padding: 4px 0 0;
   margin: 0;
 }
+html.ss-mobile-layout .ss-status-row { margin-top: -4px; gap: 14px; font-size: 14px; }
 html.ss-mobile-layout .ss-reactor .arc {
   --s: 108px;
   margin-inline: auto;
