@@ -458,3 +458,93 @@ html.ss-mobile-layout .ss-bottom-nav {
 html.ss-mobile-layout .ss-nav-item { flex: 1; min-width: 0; padding: 7px 4px; }
 html.ss-mobile-layout .info,
 html.ss-mobile-layout .foot { display: none; }
+
+
+/* Complete the touch-first layout for the header and home hub.
+   Keep the logo, subject shelf, intro and reactor in a single mobile column. */
+html.ss-mobile-layout .top {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  padding: 14px 14px 0;
+}
+html.ss-mobile-layout .top > .row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center !important;
+  justify-content: space-between;
+  gap: 6px 10px;
+  width: 100%;
+}
+html.ss-mobile-layout .nm {
+  font-size: clamp(19px, 6vw, 25px);
+  line-height: 1.18;
+  letter-spacing: .015em;
+  overflow-wrap: anywhere;
+}
+html.ss-mobile-layout .books {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 82px;
+  padding: 12px 4px 0;
+  gap: 5px;
+}
+html.ss-mobile-layout .shelfbar { width: 100%; }
+html.ss-mobile-layout .ss-hub {
+  box-sizing: border-box;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  align-items: stretch;
+  justify-items: stretch;
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px 8px;
+  gap: 13px;
+}
+html.ss-mobile-layout .ss-hub > * {
+  grid-column: 1 / -1 !important;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+html.ss-mobile-layout .ss-lead {
+  max-width: none;
+  font-size: 14px;
+  line-height: 1.45;
+}
+html.ss-mobile-layout .ss-reactor {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 132px;
+  padding: 14px 0;
+  margin: 0;
+}
+html.ss-mobile-layout .ss-reactor .arc {
+  --s: 108px;
+  margin-inline: auto;
+}
+html.ss-mobile-layout .ss-dual-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  gap: 8px;
+}
+html.ss-mobile-layout .ss-tile-btn {
+  min-width: 0;
+  padding: 11px 8px;
+  font-size: 13px;
+}
+html.ss-mobile-layout .ss-drop-card {
+  width: 100%;
+  padding: 24px 14px 18px;
+}
+html.ss-mobile-layout .ss-block-head,
+html.ss-mobile-layout #ssSubjectPills,
+html.ss-mobile-layout #ssQuickChips,
+html.ss-mobile-layout .ss-schedule-card {
+  width: 100%;
+  min-width: 0;
+}
