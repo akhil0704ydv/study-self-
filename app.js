@@ -313,7 +313,7 @@ $('books').addEventListener('click',e=>{const bk=e.target.closest('[data-b]');if
   const s=subjects.find(x=>x.id===id);say(id==='all'?'Showing all files.':'Opening '+(s?s.name:'subject')+'.');
   $('main').scrollIntoView({behavior:'smooth',block:'start'})});
 let sfx=true,AC=null;
-function snd(type){if(!sfx)return;try{const AX=window.AudioContext||window.webkitAudioContext;if(!AX)return;AC=AC||new AX();if(AC.state==='suspended')AC.resume();
+function snd(type){if(!sfx||matchMedia('(pointer:coarse)').matches)return;try{const AX=window.AudioContext||window.webkitAudioContext;if(!AX)return;AC=AC||new AX();if(AC.state==='suspended')AC.resume();
   const P={tap:[900,1400,.07,'sine',.05],open:[300,900,.22,'triangle',.07],ok:[660,990,.16,'sine',.06],err:[240,150,.2,'sawtooth',.035]}[type]||[900,900,.06,'sine',.05];
   const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);o.type=P[3];
   o.frequency.setValueAtTime(P[0],t);o.frequency.exponentialRampToValueAtTime(P[1],t+P[2]);
