@@ -398,3 +398,63 @@ details.tools > .con { border: 0; border-top: 1px solid var(--line); border-radi
   .ss-nav-item { flex: 1; min-width: 0; padding: 7px 4px; }
   .info, .foot { display: none; }
 }
+
+
+/* Touch-first layout: phones use a true single-column layout even when a
+   browser requests a desktop-width viewport. Users can override this with
+   the layout switch in Settings. */
+html.ss-mobile-layout, html.ss-mobile-layout body {
+  width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+}
+html.ss-mobile-layout body {
+  padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+}
+html.ss-mobile-layout .top,
+html.ss-mobile-layout .ss-hub,
+html.ss-mobile-layout .launch,
+html.ss-mobile-layout .app,
+html.ss-mobile-layout .info,
+html.ss-mobile-layout .foot {
+  width: 100%;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+}
+html.ss-mobile-layout .top { padding: 12px 14px 0; }
+html.ss-mobile-layout .nm { font-size: clamp(20px, 5vw, 26px); }
+html.ss-mobile-layout .books { min-height: 78px; padding-top: 10px; }
+html.ss-mobile-layout .ss-hub { padding: 12px 14px 6px; gap: 12px; }
+html.ss-mobile-layout .ss-lead { font-size: 14px; }
+html.ss-mobile-layout .arcwrap { padding: 18px 0 14px; }
+html.ss-mobile-layout .arc { --s: 104px; }
+html.ss-mobile-layout .launch { padding: 12px 14px 4px; }
+html.ss-mobile-layout .tl { grid-template-columns: minmax(0, 1fr); }
+html.ss-mobile-layout .app {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 12px;
+  padding: 10px 12px 18px;
+}
+html.ss-mobile-layout .side {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+html.ss-mobile-layout .main { width: 100%; min-width: 0; padding: 14px; }
+html.ss-mobile-layout .con,
+html.ss-mobile-layout .card,
+html.ss-mobile-layout .file,
+html.ss-mobile-layout .tools,
+html.ss-mobile-layout .row { min-width: 0; }
+html.ss-mobile-layout .add { flex-wrap: wrap; }
+html.ss-mobile-layout .add input { min-width: 0; }
+html.ss-mobile-layout .ss-bottom-nav {
+  left: 0; right: 0; bottom: 0; max-width: none;
+  border-radius: 16px 16px 0 0;
+  padding: 7px 5px calc(7px + env(safe-area-inset-bottom, 0px));
+}
+html.ss-mobile-layout .ss-nav-item { flex: 1; min-width: 0; padding: 7px 4px; }
+html.ss-mobile-layout .info,
+html.ss-mobile-layout .foot { display: none; }
