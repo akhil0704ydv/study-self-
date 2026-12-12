@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=Orbitron:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=25">
+<link rel="stylesheet" href="style.css?v=26">
 <script>
 (function(){
   try {
@@ -71,6 +71,10 @@
       <i class="a-ring"></i><i class="a-gap"></i><i class="a-coil"></i>
       <i class="a-inner"></i><i class="a-core"></i>
     </div>
+  </div>
+  <div class="row ss-status-row" aria-label="Device status">
+    <span id="clock">--:--</span>
+    <span class="meta" id="pwr">Study Shelf</span>
   </div>
 
   <div class="ss-dual-row">
@@ -133,10 +137,6 @@
 <main class="app" id="appstart">
   <aside class="side">
     <div class="con">
-      <div class="row" style="justify-content:space-between">
-        <span id="clock">--:--</span>
-        <span class="meta" id="pwr">Study Shelf</span>
-      </div>
       <p class="meta" id="greet">Welcome back.</p>
       <h1>Study Shelf</h1>
       <p class="sub">Your college PDFs, sorted by subject.</p>
@@ -311,17 +311,17 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
-<script src="app.js?v=25"></script>
-<script src="extras.js?v=25"></script>
-<script src="tools.js?v=25"></script>
-<script src="pdftools.js?v=25"></script>
-<script src="editpdf.js?v=25"></script>
-<script src="moretools.js?v=25"></script>
-<script src="qr.js?v=25"></script>
-<script src="home.js?v=25"></script>
+<script src="app.js?v=26"></script>
+<script src="extras.js?v=26"></script>
+<script src="tools.js?v=26"></script>
+<script src="pdftools.js?v=26"></script>
+<script src="editpdf.js?v=26"></script>
+<script src="moretools.js?v=26"></script>
+<script src="qr.js?v=26"></script>
+<script src="home.js?v=26"></script>
 <script>
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js?v=25').catch(function(){});
+  navigator.serviceWorker.register('sw.js?v=26').catch(function(){});
 }
 </script>
 <script>
