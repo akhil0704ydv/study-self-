@@ -15,8 +15,16 @@ const T={
 sg(){const rows=document.createElement('div');rows.style.display='grid';rows.style.gap='6px';
   const add=()=>{const r=row(inp('','Credits'),inp('','Grade point (0-10)'));rows.appendChild(r)};add();add();add();
   const o=out();
-  const calc=btn('Calculate SGPA',()=>{let c=0,p=0;rows.querySelectorAll('.add').forEach(r=>{const [a,b]=r.querySelectorAll('input'),cr=num(a.value),g=num(b.value);if(cr>0&&g>=0&&g<=10){c+=cr;p+=cr*g}});
-    if(!c){o.textContent='Enter credits and grade points.';return}window._ssg={c,s:p/c};o.textContent='SGPA: '+(p/c).toFixed(2)+'  ('+c+' credits)'},true);
+  const calc=btn('Calculate SGPA',()=>{
+    let c=0,p=0,invalid=false;
+    rows.querySelectorAll('.add').forEach(r=>{
+      const [a,b]=r.querySelectorAll('input'),cr=num(a.value),g=num(b.value);
+      if(!(cr>0&&Number.isFinite(cr)&&g>=0&&g<=10&&Number.isFinite(g)))invalid=true;
+      else{c+=cr;p+=cr*g}
+    });
+    if(invalid||!c){o.textContent='Complete every subject row with credits above 0 and grade points from 0 to 10.';return}
+    window._ssg={c,s:p/c};o.textContent='SGPA: '+(p/c).toFixed(2)+'  ('+c+' credits)'
+  },true);
   const pc=inp('pc','Credits done so far'),pg=inp('pg','CGPA so far'),o2=out();
   const cg=btn('Update CGPA',()=>{const s=window._ssg,a=num(pc.value),b=num(pg.value);if(!s){o2.textContent='Calculate SGPA first.';return}
     if(!(a>=0&&b>=0&&b<=10)){o2.textContent='Enter credits and CGPA so far.';return}o2.textContent='New CGPA: '+((a*b+s.c*s.s)/(a+s.c)).toFixed(2)});
