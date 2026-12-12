@@ -266,6 +266,8 @@
         if (toast) {
           toast.textContent = 'Files selected. Add a subject to import them.';
           toast.style.display = 'block';
+          clearTimeout(toast._t);
+          toast._t = setTimeout(() => { toast.style.display = 'none'; }, 3500);
         }
         const subjectInput = document.getElementById('sub');
         if (subjectInput) jumpTo(subjectInput, true);
@@ -276,7 +278,10 @@
 
     const heroDrop = document.getElementById('ssHeroDrop');
     const heroInput = document.getElementById('ssHeroFileInput');
-    if (heroInput) heroInput.addEventListener('change', () => forwardFiles(heroInput.files));
+    if (heroInput) heroInput.addEventListener('change', () => {
+      forwardFiles(heroInput.files);
+      heroInput.value = '';
+    });
     if (heroDrop) {
       ['dragenter', 'dragover'].forEach(ev => heroDrop.addEventListener(ev, e => { e.preventDefault(); heroDrop.classList.add('over'); }));
       ['dragleave', 'drop'].forEach(ev => heroDrop.addEventListener(ev, e => {
