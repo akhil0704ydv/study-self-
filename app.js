@@ -1,7 +1,8 @@
 const COLORS=['#2563eb','#16a34a','#d97706','#9333ea','#dc2626','#0891b2','#db2777','#65a30d'];
 const TYPES=['Notes','Assignment','Past paper','Textbook','Slides','Lab','Other'];
 let semF='',onlyStar=false,db,subjects=[],files=[],cur=null,color=COLORS[0],q='',sortBy='added',groupBy='type',useMem=false,mem={subjects:[],files:[]};
-const $=id=>document.getElementById(id);
+const LEGACY_IDS={subjList:'subs',newSubj:'sub',newSem:'sem',picker:'fin',tinfo:'tmsg',spk:'vspk',sfxb:'vsnd',go:'vrun',cmd:'vcmd',vtest:'vtst',askQ:'askIn',mk:'mkcls'};
+const $=id=>document.getElementById(LEGACY_IDS[id]||id);
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const fmt=b=>b>1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
