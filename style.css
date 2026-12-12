@@ -281,3 +281,21 @@ html{scroll-behavior:smooth}
   h1{font-size:24px}
   .fx .beam{display:none}
 }
+
+/* ---- Calmer, plainer look: one memorable thing (the arc reactor), everything else quiet ---- */
+body{background:var(--bg)}
+.card,.con{background:var(--panel);-webkit-backdrop-filter:none;backdrop-filter:none}
+.card,.con{border-radius:10px}
+.btn,input[type=text],input[type=search],input[type=number],input[type=date],select,.file,.cls,.subj,.stat div{border-radius:8px}
+.tag{border-radius:6px}
+:root[data-pal="iron"] .btn.pri{background:var(--accent);color:var(--onaccent);border-color:var(--accent)}
+:root[data-pal="iron"] .nm{background:none;-webkit-text-fill-color:var(--accent);color:var(--accent);filter:none}
+.arc .a-halo{opacity:.55}
+.landing{text-align:left;max-width:1000px;margin:0 auto;padding:18px 16px 4px}
+.landing h2{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:clamp(22px,5vw,30px);letter-spacing:-.01em;line-height:1.2;margin:0 0 6px;max-width:none}
+.landing p{font-size:15px;line-height:1.5;margin:0 0 12px;max-width:56ch}
+.lcta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lcta .btn{padding:10px 16px;font-size:15px;border-radius:8px;margin-left:0!important}
+.lcta .meta{flex-basis:100%;margin-top:2px!important}
+.foot{text-align:left;max-width:1000px;margin:0 auto;padding:20px 16px 28px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
