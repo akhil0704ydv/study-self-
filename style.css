@@ -409,7 +409,6 @@ details.tools > .con { border: 0; border-top: 1px solid var(--line); border-radi
     padding: 7px 5px calc(7px + env(safe-area-inset-bottom, 0px));
   }
   .ss-nav-item { flex: 1; min-width: 0; padding: 7px 4px; }
-  .info, .foot { display: none; }
 }
 
 
@@ -469,8 +468,6 @@ html.ss-mobile-layout .ss-bottom-nav {
   padding: 7px 5px calc(7px + env(safe-area-inset-bottom, 0px));
 }
 html.ss-mobile-layout .ss-nav-item { flex: 1; min-width: 0; padding: 7px 4px; }
-html.ss-mobile-layout .info,
-html.ss-mobile-layout .foot { display: none; }
 
 
 /* Complete the touch-first layout for the header and home hub.
