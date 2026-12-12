@@ -3,6 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>
+(function(){
+  try {
+    var mode = localStorage.getItem('ss-layout-mode');
+    var touchDevice = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    if (mode === 'mobile' || (!mode && touchDevice)) document.documentElement.classList.add('ss-mobile-layout');
+  } catch (e) {
+    if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) document.documentElement.classList.add('ss-mobile-layout');
+  }
+})();
+</script>
 <title>Akhil's Study Shelf</title>
 <meta name="description" content="Merge and sign college PDFs, sort notes, track classes, and study. No sign-up, no upload.">
 <meta name="theme-color" content="#14213d">
@@ -12,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=Orbitron:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=22">
+<link rel="stylesheet" href="style.css?v=23">
 <script>
 (function(){
   try {
@@ -376,8 +387,30 @@
 <script src="home.js?v=20"></script>
 <script>
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js?v=22').catch(function(){});
+  navigator.serviceWorker.register('sw.js?v=23').catch(function(){});
 }
+</script>
+<script>
+(function(){
+  var box=document.getElementById('themes');
+  if(!box) return;
+  var btn=document.createElement('button');
+  btn.type='button';
+  btn.className='btn sm';
+  btn.id='ssLayoutModeToggle';
+  function paint(){
+    var mobile=document.documentElement.classList.contains('ss-mobile-layout');
+    btn.textContent=mobile?'Switch to desktop layout':'Switch to mobile layout';
+    btn.setAttribute('aria-pressed',mobile?'true':'false');
+  }
+  btn.addEventListener('click',function(){
+    var mobile=document.documentElement.classList.toggle('ss-mobile-layout');
+    try{localStorage.setItem('ss-layout-mode',mobile?'mobile':'desktop')}catch(e){}
+    paint();
+  });
+  box.appendChild(btn);
+  paint();
+})();
 </script>
 </body>
 </html>
