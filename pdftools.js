@@ -27,7 +27,7 @@ function range(s,n){
   if(!Number.isInteger(n)||n<1||!s.trim())return null;
   for(const raw of s.split(',')){
     const part=raw.trim();
-    const match=part.match(/^(\\d+)(?:\\s*-\\s*(\\d+))?$/);
+    const match=part.match(/^(\d+)(?:\s*-\s*(\d+))?$/);
     if(!match)return null;
     const first=Number(match[1]),last=match[2]?Number(match[2]):first;
     if(first<1||last<first||last>n)return null;
