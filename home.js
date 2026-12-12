@@ -316,11 +316,17 @@
       }
     }
 
+    // Observe only the legacy data containers. Watching document.body here
+    // caused syncSubjectPills() to rebuild #ssSubjectPills, which itself
+    // triggered this observer repeatedly and could freeze the page.
     const obs = new MutationObserver(() => {
       syncSubjectPills();
       syncScheduleBanner();
     });
-    obs.observe(document.body, { childList: true, subtree: true });
+    ['subs', 'sched', 'now'].forEach(id => {
+      const target = document.getElementById(id);
+      if (target) obs.observe(target, { childList: true, subtree: true, characterData: true });
+    });
     setTimeout(() => { renderThemesIfEmpty(); syncSubjectPills(); syncScheduleBanner(); }, 200);
     setTimeout(() => { renderThemesIfEmpty(); syncSubjectPills(); syncScheduleBanner(); }, 800);
 
