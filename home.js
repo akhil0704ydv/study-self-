@@ -236,16 +236,40 @@
       setInterval(tick, 15000);
     }
 
+    let pendingHeroFiles = [];
+
+    function sendFilesToShelf(fileList) {
+      const targetInput = document.getElementById('fin') || document.querySelector('.drop input[type="file"]');
+      if (!targetInput) return false;
+      try {
+        const dt = new DataTransfer();
+        for (const file of fileList) dt.items.add(file);
+        targetInput.files = dt.files;
+        targetInput.dispatchEvent(new Event('change', { bubbles: true }));
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function flushPendingHeroFiles() {
+      if (!pendingHeroFiles.length) return;
+      if (sendFilesToShelf(pendingHeroFiles)) pendingHeroFiles = [];
+    }
+
     function forwardFiles(fileList) {
       if (!fileList || !fileList.length) return;
-      const targetInput = document.getElementById('fin') || document.querySelector('.drop input[type="file"]');
-      if (targetInput) {
-        try {
-          const dt = new DataTransfer();
-          for (const f of fileList) dt.items.add(f);
-          targetInput.files = dt.files;
-          targetInput.dispatchEvent(new Event('change', { bubbles: true }));
-        } catch (e) {}
+      const files = Array.from(fileList);
+      if (!sendFilesToShelf(files)) {
+        pendingHeroFiles = pendingHeroFiles.concat(files);
+        const toast = document.getElementById('toast');
+        if (toast) {
+          toast.textContent = 'Files selected. Add a subject to import them.';
+          toast.style.display = 'block';
+        }
+        const subjectInput = document.getElementById('sub');
+        if (subjectInput) jumpTo(subjectInput, true);
+        return;
       }
       jumpTo(document.getElementById('main') || document.getElementById('appstart'), false);
     }
@@ -296,6 +320,7 @@
         };
         pillRow.appendChild(pill);
       });
+      flushPendingHeroFiles();
     }
 
     function syncScheduleBanner() {
