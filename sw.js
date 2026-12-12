@@ -1,4 +1,4 @@
-const C = 'study-shelf-v27';
+const C = 'study-shelf-v28';
 const PREFIX = 'study-shelf-';
 const A = [
   './',
