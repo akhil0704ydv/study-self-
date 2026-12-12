@@ -1,4 +1,4 @@
-const C = 'study-shelf-v21';
+const C = 'study-shelf-v22';
 const A = [
   './',
   'index.html',

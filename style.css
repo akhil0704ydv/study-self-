@@ -361,9 +361,10 @@ details.tools > .con { border: 0; border-top: 1px solid var(--line); border-radi
 }
 
 
-/* Installed-app layout: keep the PWA phone-first even when WebView reports
-   a wider CSS viewport. Normal browser pages retain the website layout. */
-@media (display-mode: standalone) and (max-width: 1024px) {
+/* Installed-app layout: always use the dedicated app layout in standalone
+   mode, even if Android reports a desktop-sized CSS viewport. Browser mode
+   continues to use the regular responsive website layout. */
+@media (display-mode: standalone) {
   html, body { width: 100%; min-width: 0; overflow-x: hidden; }
   body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
   .top, .ss-hub, .launch, .app, .info, .foot {
