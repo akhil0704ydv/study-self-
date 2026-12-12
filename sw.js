@@ -1,4 +1,4 @@
-const C = 'study-shelf-v23';
+const C = 'study-shelf-v24';
 const A = [
   './',
   'index.html',
@@ -41,6 +41,6 @@ self.addEventListener('fetch', e => {
         }
         return r;
       })
-      .catch(() => caches.match(e.request))
+      .catch(() => caches.match(e.request, { ignoreSearch: true }))
   );
 });
