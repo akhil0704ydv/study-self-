@@ -32,6 +32,7 @@
 </head>
 <body>
 <canvas id="tfx" aria-hidden="true"></canvas>
+<canvas id="fxc" aria-hidden="true" style="display:none"></canvas>
 <div id="glow" aria-hidden="true"></div>
 
 <div id="boot" aria-hidden="true">
@@ -123,8 +124,9 @@
     <div class="con">
       <div class="row" style="justify-content:space-between">
         <span id="clock">--:--</span>
-        <span class="meta">Study Shelf</span>
+        <span class="meta" id="pwr">Study Shelf</span>
       </div>
+      <p class="meta" id="greet">Welcome back.</p>
       <h1>Study Shelf</h1>
       <p class="sub">Your college PDFs, sorted by subject.</p>
       <div class="themes" id="themes"><small>Theme</small></div>
@@ -132,12 +134,10 @@
 
     <div class="con" id="schedCard">
       <b>Classes</b>
-      <div class="row" id="grp">
-        <button type="button" class="btn sm on" data-g="0">Both groups</button>
-        <button type="button" class="btn sm" data-g="1">Group 1</button>
-        <button type="button" class="btn sm" data-g="2">Group 2</button>
-      </div>
+      <label class="meta" for="grp">Class group</label>
+      <select id="grp" aria-label="Class group"><option value="0">Both groups</option><option value="1">Group 1</option><option value="2">Group 2</option></select>
       <button type="button" class="btn sm" id="mkcls">Create class subjects</button>
+      <div id="today"></div><div class="row" id="days"></div>
       <div id="now"></div>
       <div id="sched" style="display:grid;gap:6px"></div>
     </div>
@@ -164,7 +164,7 @@
         <button type="button" class="btn sm" id="treset">Reset</button>
       </div>
       <div class="meta" id="tmsg">Select a subject, then start a focus session.</div>
-      <div class="stat">
+      <div class="stat" id="stat">
         <div>Today<b id="st1">0m</b></div>
         <div>Sessions<b id="st2">0</b></div>
         <div>Files<b id="st3">0</b></div>
@@ -174,17 +174,8 @@
     </div>
 
     <div class="con">
-      <div class="row" id="semf" style="overflow-x:auto;flex-wrap:nowrap">
-        <button type="button" class="btn sm on" data-sem="0">All</button>
-        <button type="button" class="btn sm" data-sem="1">Sem 1</button>
-        <button type="button" class="btn sm" data-sem="2">Sem 2</button>
-        <button type="button" class="btn sm" data-sem="3">Sem 3</button>
-        <button type="button" class="btn sm" data-sem="4">Sem 4</button>
-        <button type="button" class="btn sm" data-sem="5">Sem 5</button>
-        <button type="button" class="btn sm" data-sem="6">Sem 6</button>
-        <button type="button" class="btn sm" data-sem="7">Sem 7</button>
-        <button type="button" class="btn sm" data-sem="8">Sem 8</button>
-      </div>
+      <label class="meta" for="semFilter">Filter subjects by semester</label>
+      <select id="semFilter"><option value="">All semesters</option><option value="Sem 1">Sem 1</option><option value="Sem 2">Sem 2</option><option value="Sem 3">Sem 3</option><option value="Sem 4">Sem 4</option><option value="Sem 5">Sem 5</option><option value="Sem 6">Sem 6</option><option value="Sem 7">Sem 7</option><option value="Sem 8">Sem 8</option></select>
       <form class="add" id="add">
         <input type="text" id="sub" placeholder="New subject name..." required>
         <select id="sem" aria-label="Semester">
@@ -197,18 +188,17 @@
           <option value="7">Sem 7</option>
           <option value="8">Sem 8</option>
         </select>
-        <button class="btn pri" type="submit">Add</button>
+        <button class="btn pri" type="button" id="addSubj">Add</button>
       </form>
       <div id="subs" style="display:grid;gap:6px"></div>
+      <div id="swatches" hidden></div><div class="meta" id="totals"></div>
     </div>
 
     <div class="con">
       <div class="row">
         <button type="button" class="btn sm" id="exp" style="flex:1">Export backup</button>
-        <label class="btn sm pk" style="flex:1;text-align:center">
-          Import backup
-          <input type="file" id="imp" accept=".json">
-        </label>
+        <button type="button" class="btn sm pk" style="flex:1" id="imp">Import backup</button>
+        <input type="file" id="impf" accept=".json" hidden>
       </div>
     </div>
   </aside>
