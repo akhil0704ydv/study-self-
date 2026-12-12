@@ -90,6 +90,11 @@
   }
 
   function openTool(t) {
+    if (t.n === 'Focus timer') {
+      const timer = document.getElementById('tbtn');
+      if (timer) jumpTo(timer.closest('.con') || timer, false);
+      return;
+    }
     const allDetails = [...document.querySelectorAll('details.tools')];
     let d = allDetails.find(x => {
       const m = x.querySelector('summary');
