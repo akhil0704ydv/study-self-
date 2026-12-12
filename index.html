@@ -1,51 +1,390 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data: blob:; img-src 'self' data: blob:; connect-src 'self' https://cdnjs.cloudflare.com data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com; manifest-src 'self'; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="no-referrer">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Akhil's Study Shelf</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Orbitron:wght@600;800&display=swap">
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0e1420"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="description" content="Merge and sign college PDFs, sort notes, track classes, and study. No sign-up, no upload.">
+<meta name="theme-color" content="#14213d">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=Orbitron:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=20">
+<script>
+(function(){
+  try {
+    if ('caches' in window) {
+      caches.keys().then(function(keys){
+        keys.forEach(function(k){ if (k !== 'study-shelf-v20') caches.delete(k); });
+      });
+    }
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function(regs){
+        regs.forEach(function(r){ r.update(); });
+      });
+    }
+  } catch (e) {}
+})();
+</script>
 </head>
 <body>
-<div id="boot"><div class="arc" style="--s:170px" aria-hidden="true"><i class="a-halo"></i><i class="a-ring"></i><i class="a-gap"></i><i class="a-coil"></i><i class="a-inner"></i><i class="a-core"></i><i class="a-tick"></i><i class="a-tick2"></i></div><div id="bootT"></div><div class="bar"><span></span></div></div>
-<div class="fx" aria-hidden="true" style="display:none"><div class="aurora"><b></b><b></b><b></b></div><div class="beam"></div><canvas id="fxc"></canvas></div>
-<header class="top"><div class="nm">Akhil</div><div class="books" id="books" role="list" aria-label="Subjects"></div><div class="shelfbar"></div></header>
-<section class="landing" aria-label="About Study Shelf"><h2>Your college PDFs, sorted by subject</h2><p>Add a subject, drop in your notes and past papers, and read them without leaving the page. Your files stay in this browser.</p><div class="lcta"><button class="btn pri" id="getStarted">Open my shelf</button></div></section>
-<div class="app" id="appstart">
+<canvas id="tfx" aria-hidden="true"></canvas>
+<div id="glow" aria-hidden="true"></div>
+
+<div id="boot" aria-hidden="true">
+  <div class="arc" aria-hidden="true">
+    <i class="a-halo"></i><i class="a-tick2"></i><i class="a-tick"></i>
+    <i class="a-ring"></i><i class="a-gap"></i><i class="a-coil"></i>
+    <i class="a-inner"></i><i class="a-core"></i>
+  </div>
+  <div id="bootT">INITIALIZING STUDY SHELF...</div>
+  <div class="bar"><span></span></div>
+</div>
+
+<header class="top">
+  <div class="row" style="justify-content:space-between;align-items:baseline">
+    <div class="nm">Akhil's Study Shelf</div>
+    <span class="meta">Akhil</span>
+  </div>
+  <div class="books" id="books" aria-label="Subject spines"></div>
+  <div class="shelfbar"></div>
+</header>
+
+<section class="ss-hub" id="ssHubRoot" aria-label="Study Shelf Home">
+  <p class="ss-lead">Merge and sign college PDFs, sort notes, track classes, and study. No sign-up, no upload.</p>
+
+  <button type="button" class="ss-coffee-btn" id="ssCoffeeBtn">
+    <svg viewBox="0 0 24 24"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+    <span>Buy me a coffee</span>
+  </button>
+
+  <div class="ss-dual-row">
+    <button type="button" class="ss-tile-btn" id="ssBtnAllTools">
+      <svg viewBox="0 0 24 24"><path d="M4 19V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v14M9 19V7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v12M15 6l4 13"/></svg>
+      <span>All 25 tools</span>
+    </button>
+    <button type="button" class="ss-tile-btn" id="ssBtnTimetable">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Timetable</span>
+    </button>
+  </div>
+
+  <div class="ss-drop-card" id="ssHeroDrop">
+    <div class="ss-plus-box" aria-hidden="true">+</div>
+    <h2>Drop any PDF or notes</h2>
+    <p class="ss-drop-desc">Drop your syllabus, past papers, or textbooks. We'll figure out what it is.</p>
+    <label class="ss-choose-btn">
+      Choose files
+      <input type="file" id="ssHeroFileInput" multiple accept=".pdf,image/*,.txt,.md,.doc,.docx">
+    </label>
+    <div class="ss-device-status">
+      <span class="ss-green-dot" aria-hidden="true"></span>
+      <span>Nothing leaves this device</span>
+    </div>
+  </div>
+
+  <div>
+    <div class="ss-block-head">
+      <h3>Subject Shelf</h3>
+      <button type="button" id="ssOpenShelfBtn">Open Shelf &rarr;</button>
+    </div>
+    <div class="ss-hscroll" id="ssSubjectPills"></div>
+  </div>
+
+  <div class="ss-hscroll" id="ssQuickChips">
+    <button type="button" class="ss-tool-chip" data-tool="Merge PDFs">Merge PDFs</button>
+    <button type="button" class="ss-tool-chip" data-tool="Edit PDF">Edit PDF</button>
+    <button type="button" class="ss-tool-chip" data-tool="SGPA and CGPA">CGPA Calc</button>
+    <button type="button" class="ss-tool-chip" data-tool="Attendance">Attendance</button>
+    <button type="button" class="ss-tool-chip" data-tool="Images to PDF">Images to PDF</button>
+    <button type="button" class="ss-tool-chip" data-tool="Compress PDF">Compress PDF</button>
+  </div>
+
+  <button type="button" class="ss-schedule-card" id="ssSchedBanner">
+    <b>Today's Schedule</b>
+    <span id="ssSchedText">Tap to view or add your classes and timetable</span>
+  </button>
+</section>
+
+<section class="launch" id="ssToolsSection" aria-label="Tools">
+  <div class="launch-head">
+    <h2>Tools</h2>
+    <span class="meta">Press / to search</span>
+  </div>
+  <input id="tq" type="search" placeholder="Search tools: merge, cgpa, attendance, qr..." aria-label="Search tools" autocomplete="off">
+  <div class="tl" id="tl"></div>
+</section>
+
+<main class="app" id="appstart">
   <aside class="side">
-    <div class="hero"><div class="spines" aria-hidden="true"><i style="width:14px;height:44px;background:#2563eb"></i><i style="width:18px;height:54px;background:#16a34a"></i><i style="width:12px;height:38px;background:#d97706"></i><i style="width:16px;height:50px;background:#9333ea"></i><i style="width:13px;height:42px;background:#dc2626"></i><i style="width:18px;height:56px;background:#0891b2"></i><i style="width:12px;height:46px;background:#db2777"></i><i class="tilt" style="width:14px;height:48px;background:#65a30d"></i></div><div class="shelf"></div><div class="arcwrap"><div class="arc" aria-hidden="true"><i class="a-halo"></i><i class="a-ring"></i><i class="a-gap"></i><i class="a-coil"></i><i class="a-inner"></i><i class="a-core"></i><i class="a-tick"></i><i class="a-tick2"></i></div></div><div class="hud" style="justify-content:center;text-align:center"><div><div id="clock">--:--</div><div class="meta" id="greet"></div><div class="meta" id="pwr"></div></div></div><h1>Study Shelf</h1><p class="sub">Your college PDFs, sorted by subject.</p><div class="themes"><small>Theme</small><span class="themes" id="themes" style="margin:0"></span></div></div>
-    <div class='con' id='sched'><div class='row' style='justify-content:space-between'><b>Classes</b><select id='grp' aria-label='Your group'><option value='0'>Both groups</option><option value='1'>Group 1</option><option value='2'>Group 2</option></select></div><div id='now' aria-live='polite'></div><div class='row' id='days'></div><div id='today' style='display:grid;gap:6px'></div><button class='btn sm' id='mk'>Create class subjects</button></div>
-<details class="tools"><summary>Assistant &amp; voice</summary><div class="con"><div class="log" id="log" aria-live="polite"></div><div class="add"><input id="cmd" type="text" placeholder="Command... try: help" aria-label="Command" autocomplete="off"><button class="btn pri" id="mic" hidden aria-label="Voice command">Mic</button><button class="btn pri" id="go">Run</button></div><div class="row"><button class="btn sm" id="spk">Spoken replies: on</button><button class="btn sm" id="vtest">Test voice</button><button class="btn sm" id="sfxb">Sounds: on</button></div></div></details><div class="stat" id="stat"></div><details class="tools"><summary>Focus timer</summary><div class="con"><div class="row"><b id="tdisp">00:00</b><button class="btn sm pri" id="tbtn">Start focus</button></div><div class="meta" id="tinfo">Select a subject, then start a focus session.</div></div></details><div class="add"><input id="newSubj" type="text" placeholder="New subject, e.g. Physics" aria-label="New subject name"><select id="newSem" aria-label="Semester"><option>Sem 1</option><option>Sem 2</option><option>Sem 3</option><option>Sem 4</option><option>Sem 5</option><option>Sem 6</option><option>Sem 7</option><option>Sem 8</option></select><button class="btn pri" id="addSubj">Add</button></div>
-    <div class="swatches" id="swatches" aria-label="Subject colour"></div>
-    <select id="semFilter" aria-label="Show semester"><option value="">All semesters</option><option>Sem 1</option><option>Sem 2</option><option>Sem 3</option><option>Sem 4</option><option>Sem 5</option><option>Sem 6</option><option>Sem 7</option><option>Sem 8</option></select><div id="subjList" class="side"></div>
-    <div class="meta" id="totals"></div><div class="row"><button class="btn sm" id="exp">Export backup</button><button class="btn sm" id="imp">Import backup</button></div><input type="file" id="impf" accept=".json,application/json" hidden>
+    <div class="con">
+      <div class="row" style="justify-content:space-between">
+        <span id="clock">--:--</span>
+        <span class="meta">Study Shelf</span>
+      </div>
+      <h1>Study Shelf</h1>
+      <p class="sub">Your college PDFs, sorted by subject.</p>
+      <div class="themes" id="themes"><small>Theme</small></div>
+    </div>
+
+    <div class="con" id="schedCard">
+      <b>Classes</b>
+      <div class="row" id="grp">
+        <button type="button" class="btn sm on" data-g="0">Both groups</button>
+        <button type="button" class="btn sm" data-g="1">Group 1</button>
+        <button type="button" class="btn sm" data-g="2">Group 2</button>
+      </div>
+      <button type="button" class="btn sm" id="mkcls">Create class subjects</button>
+      <div id="now"></div>
+      <div id="sched" style="display:grid;gap:6px"></div>
+    </div>
+
+    <div class="con">
+      <b>Assistant &amp; voice</b>
+      <div class="row">
+        <button type="button" class="btn sm" id="mic">Mic</button>
+        <input type="text" id="vcmd" placeholder="Ask or say a command..." style="flex:1">
+        <button type="button" class="btn sm pri" id="vrun">Run</button>
+      </div>
+      <div class="row">
+        <button type="button" class="btn sm" id="vspk">Spoken replies: on</button>
+        <button type="button" class="btn sm" id="vtst">Test voice</button>
+        <button type="button" class="btn sm" id="vsnd">Sounds: on</button>
+      </div>
+    </div>
+
+    <div class="con">
+      <b>Focus timer</b>
+      <div class="hud">
+        <span id="tdisp">00:00</span>
+        <button type="button" class="btn sm pri" id="tbtn">Start focus</button>
+        <button type="button" class="btn sm" id="treset">Reset</button>
+      </div>
+      <div class="meta" id="tmsg">Select a subject, then start a focus session.</div>
+      <div class="stat">
+        <div>Today<b id="st1">0m</b></div>
+        <div>Sessions<b id="st2">0</b></div>
+        <div>Files<b id="st3">0</b></div>
+        <div>Top subject<b id="st4">-</b></div>
+      </div>
+      <div class="log" id="log"></div>
+    </div>
+
+    <div class="con">
+      <div class="row" id="semf" style="overflow-x:auto;flex-wrap:nowrap">
+        <button type="button" class="btn sm on" data-sem="0">All</button>
+        <button type="button" class="btn sm" data-sem="1">Sem 1</button>
+        <button type="button" class="btn sm" data-sem="2">Sem 2</button>
+        <button type="button" class="btn sm" data-sem="3">Sem 3</button>
+        <button type="button" class="btn sm" data-sem="4">Sem 4</button>
+        <button type="button" class="btn sm" data-sem="5">Sem 5</button>
+        <button type="button" class="btn sm" data-sem="6">Sem 6</button>
+        <button type="button" class="btn sm" data-sem="7">Sem 7</button>
+        <button type="button" class="btn sm" data-sem="8">Sem 8</button>
+      </div>
+      <form class="add" id="add">
+        <input type="text" id="sub" placeholder="New subject name..." required>
+        <select id="sem" aria-label="Semester">
+          <option value="1">Sem 1</option>
+          <option value="2">Sem 2</option>
+          <option value="3">Sem 3</option>
+          <option value="4">Sem 4</option>
+          <option value="5">Sem 5</option>
+          <option value="6">Sem 6</option>
+          <option value="7">Sem 7</option>
+          <option value="8">Sem 8</option>
+        </select>
+        <button class="btn pri" type="submit">Add</button>
+      </form>
+      <div id="subs" style="display:grid;gap:6px"></div>
+    </div>
+
+    <div class="con">
+      <div class="row">
+        <button type="button" class="btn sm" id="exp" style="flex:1">Export backup</button>
+        <label class="btn sm pk" style="flex:1;text-align:center">
+          Import backup
+          <input type="file" id="imp" accept=".json">
+        </label>
+      </div>
+    </div>
   </aside>
-  <main class="card main" id="main"></main>
-</div>
+
+  <section class="card main" id="main">
+    <div class="head">
+      <h2 id="cur">All files</h2>
+      <div class="row" id="tools"></div>
+    </div>
+
+    <div class="drop" id="drop">
+      <div>Drop PDFs or notes here, or <label class="btn sm pri pk">Choose files<input type="file" id="fin" multiple accept=".pdf,image/*,.txt,.md,.doc,.docx"></label></div>
+    </div>
+
+    <div class="tools">
+      <input type="search" id="q" placeholder="Filter files in this subject...">
+      <select id="typeF" aria-label="Filter by type">
+        <option value="">All types</option>
+        <option value="Notes">Notes</option>
+        <option value="Syllabus">Syllabus</option>
+        <option value="PYQ">PYQ</option>
+        <option value="Lab">Lab</option>
+        <option value="Assignment">Assignment</option>
+        <option value="Book">Book</option>
+      </select>
+      <select id="sortF" aria-label="Sort files">
+        <option value="new">Newest first</option>
+        <option value="az">Name A-Z</option>
+        <option value="grp">Group by type</option>
+      </select>
+    </div>
+
+    <div id="files"></div>
+
+    <div style="display:grid;gap:10px;margin-top:18px">
+      <details class="tools" id="detEdit">
+        <summary>Edit PDF</summary>
+        <div class="con" id="editBox"></div>
+      </details>
+
+      <details class="tools" id="detPdf">
+        <summary>PDF tools</summary>
+        <div class="con" id="pdfToolsBox">
+          <select id="psel" aria-label="Choose PDF tool">
+            <option value="mg">Merge PDFs</option>
+            <option value="im">Images to PDF</option>
+            <option value="pg">Extract or delete pages</option>
+            <option value="rt">Rotate pages</option>
+            <option value="tx">Text to PDF</option>
+          </select>
+          <div id="pbody"></div>
+        </div>
+      </details>
+
+      <details class="tools" id="detStud">
+        <summary>Student tools</summary>
+        <div class="con" id="studToolsBox">
+          <select id="tsel" aria-label="Choose student tool">
+            <option value="sg">SGPA and CGPA</option>
+            <option value="at">Attendance</option>
+            <option value="mk">Marks target</option>
+            <option value="pd">Scratchpad</option>
+          </select>
+          <div id="tbody"></div>
+        </div>
+      </details>
+
+      <details class="tools" id="detMore">
+        <summary>More tools</summary>
+        <div class="con" id="moreToolsBox">
+          <select id="msel" aria-label="Choose utility tool">
+            <option value="pc">Compress PDF</option>
+            <option value="im">Compress or convert image</option>
+            <option value="p2i">PDF to images</option>
+            <option value="p2t">PDF to text</option>
+            <option value="pn">Page numbers and watermark</option>
+            <option value="wc">Word counter</option>
+            <option value="un">Unit converter</option>
+            <option value="qr">QR code</option>
+            <option value="tc">Text cleaner</option>
+            <option value="js">JSON formatter</option>
+            <option value="b6">Base64</option>
+            <option value="hs">Hash generator</option>
+            <option value="pw">Password generator</option>
+          </select>
+          <div id="mbody"></div>
+        </div>
+      </details>
+
+      <details class="tools" id="detDead">
+        <summary>Deadlines &amp; exams</summary>
+        <div class="con" id="deadBox"></div>
+      </details>
+
+      <details class="tools" id="detFocus">
+        <summary>Focus timer</summary>
+        <div class="con" id="focusBox"></div>
+      </details>
+    </div>
+  </section>
+</main>
+
 <div class="modal" id="modal" role="dialog" aria-modal="true">
-  <div class="bar"><b id="mTitle"></b><a class="btn sm" id="mOpen" target="_blank" rel="noopener">Open in tab</a><button class="btn sm pri" id="mAsk" hidden>Ask Claude</button><button class="btn sm" id="mClose">Close</button></div>
-  <div id="pdfBox" aria-label="PDF viewer"></div>
-  <div id="askp"><div class="row"><button class="btn sm" data-q="Summarize this PDF in clear bullet points, with the main topics and any key definitions or formulas.">Summarize</button><button class="btn sm" data-q="List the 8 most important points to remember for an exam, with page numbers.">Key points</button><button class="btn sm" data-q="Explain the main idea of this PDF in simple words, as if to a beginner, with one example.">Explain simply</button></div><div id="askOut" aria-live="polite"></div><div class="add"><input id="askQ" type="text" placeholder="Ask about this PDF..." aria-label="Question" autocomplete="off"><button class="btn pri" id="askGo">Ask</button><button class="btn" id="askStop" hidden>Stop</button></div></div>
+  <div class="bar">
+    <b id="mTitle">Document</b>
+    <button type="button" class="btn sm" id="mOpen">Open in tab</button>
+    <button type="button" class="btn sm" id="mAsk">Ask AI</button>
+    <button type="button" class="btn sm del" id="mClose">Close</button>
+  </div>
+  <div id="pdfBox"></div>
+  <div id="askp">
+    <div class="row">
+      <button type="button" class="btn sm" data-pr="Summarize this document">Summarize</button>
+      <button type="button" class="btn sm" data-pr="List key points and formulas">Key points</button>
+      <button type="button" class="btn sm" data-pr="Explain this simply for exam revision">Explain simply</button>
+    </div>
+    <div class="row">
+      <input type="text" id="askIn" placeholder="Ask a question about this PDF..." style="flex:1">
+      <button type="button" class="btn sm pri" id="askGo">Ask</button>
+      <button type="button" class="btn sm del" id="askStop">Stop</button>
+    </div>
+    <div id="askOut"></div>
+  </div>
 </div>
-<canvas id="tfx"></canvas><div id="glow"></div>
-<div class="toast" id="toast"></div>
-<input type="file" id="picker" accept="application/pdf,.pdf" multiple hidden>
+
+<section class="info">
+  <h2>Where your files go</h2>
+  <p>Nowhere. Your PDFs are read and edited by this page on your own device. There is no account, no upload and no cloud service. After one visit it also works offline.</p>
+  <h2>Questions</h2>
+  <details><summary>Where are my PDFs stored?</summary><p>In this browser's storage on this device. Clearing the site's data deletes them, so use Export backup now and then.</p></details>
+  <details><summary>Can I use it without internet?</summary><p>Yes, once you have opened it online one time. Installing it from the browser menu makes it open like an app.</p></details>
+  <details><summary>Can Edit PDF change text already in the file?</summary><p>No. It adds text, drawings and highlights on top of the pages. The original content stays underneath.</p></details>
+  <details><summary>Will the CGPA tool match my college?</summary><p>It uses the usual credit-weighted average. Converting CGPA to a percentage differs between universities, so check your college's rule and set the multiplier.</p></details>
+</section>
 
 <footer class="foot">Made by Akhil, B.Tech CSE, ABES Institute of Technology, Ghaziabad. Your PDFs never leave your browser.</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<nav class="ss-bottom-nav" id="ssBottomNav" aria-label="Bottom Navigation">
+  <button type="button" class="ss-nav-item on" data-nav="home">
+    <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+    <span>Home</span>
+  </button>
+  <button type="button" class="ss-nav-item" data-nav="shelf">
+    <svg viewBox="0 0 24 24"><path d="M4 19V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v14M9 19V7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v12M15 6l4 13"/></svg>
+    <span>Shelf</span>
+  </button>
+  <button type="button" class="ss-nav-item" data-nav="tools">
+    <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+    <span>Tools</span>
+  </button>
+  <button type="button" class="ss-nav-item" data-nav="timetable">
+    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    <span>Timetable</span>
+  </button>
+  <button type="button" class="ss-nav-item" data-nav="settings">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.42 1.15H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    <span>Settings</span>
+  </button>
+</nav>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="app.js?v=20"></script>
 <script src="extras.js?v=20"></script>
 <script src="tools.js?v=20"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="pdftools.js?v=20"></script>
 <script src="editpdf.js?v=20"></script>
 <script src="moretools.js?v=20"></script>
 <script src="qr.js?v=20"></script>
-<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js?v=20").catch(function(){});</script>
+<script src="home.js?v=20"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js?v=20').catch(function(){});
+}
+</script>
 </body>
 </html>
