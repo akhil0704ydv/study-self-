@@ -12,14 +12,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=Orbitron:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=19">
 <script>
-// Immediately purge stale Service Worker caches so new layout renders right away
 (function(){
   try {
     if ('caches' in window) {
       caches.keys().then(function(keys){
-        keys.forEach(function(k){ if (k !== 'study-shelf-v16') caches.delete(k); });
+        keys.forEach(function(k){ if (k !== 'study-shelf-v19') caches.delete(k); });
       });
     }
     if ('serviceWorker' in navigator) {
@@ -45,7 +44,6 @@
   <div class="bar"><span></span></div>
 </div>
 
-<!-- Existing Upper First Line Layout Preserved -->
 <header class="top">
   <div class="row" style="justify-content:space-between;align-items:baseline">
     <div class="nm">Akhil's Study Shelf</div>
@@ -55,7 +53,6 @@
   <div class="shelfbar"></div>
 </header>
 
-<!-- Reference Layout Below Upper Line (Uses Active Theme Colors) -->
 <section class="ss-hub" id="ssHubRoot" aria-label="Study Shelf Home">
   <p class="ss-lead">Merge and sign college PDFs, sort notes, track classes, and study. No sign-up, no upload.</p>
 
@@ -112,7 +109,6 @@
   </button>
 </section>
 
-<!-- Searchable 25-Tools Grid -->
 <section class="launch" id="ssToolsSection" aria-label="Tools">
   <div class="launch-head">
     <h2>Tools</h2>
@@ -122,7 +118,6 @@
   <div class="tl" id="tl"></div>
 </section>
 
-<!-- Main Workspace -->
 <main class="app" id="appstart">
   <aside class="side">
     <div class="con">
@@ -138,11 +133,11 @@
     <div class="con" id="schedCard">
       <b>Classes</b>
       <div class="row" id="grp">
-        <button class="btn sm on" data-g="0">Both groups</button>
-        <button class="btn sm" data-g="1">Group 1</button>
-        <button class="btn sm" data-g="2">Group 2</button>
+        <button type="button" class="btn sm on" data-g="0">Both groups</button>
+        <button type="button" class="btn sm" data-g="1">Group 1</button>
+        <button type="button" class="btn sm" data-g="2">Group 2</button>
       </div>
-      <button class="btn sm" id="mkcls">Create class subjects</button>
+      <button type="button" class="btn sm" id="mkcls">Create class subjects</button>
       <div id="now"></div>
       <div id="sched" style="display:grid;gap:6px"></div>
     </div>
@@ -150,14 +145,14 @@
     <div class="con">
       <b>Assistant &amp; voice</b>
       <div class="row">
-        <button class="btn sm" id="mic">Mic</button>
+        <button type="button" class="btn sm" id="mic">Mic</button>
         <input type="text" id="vcmd" placeholder="Ask or say a command..." style="flex:1">
-        <button class="btn sm pri" id="vrun">Run</button>
+        <button type="button" class="btn sm pri" id="vrun">Run</button>
       </div>
       <div class="row">
-        <button class="btn sm" id="vspk">Spoken replies: on</button>
-        <button class="btn sm" id="vtst">Test voice</button>
-        <button class="btn sm" id="vsnd">Sounds: on</button>
+        <button type="button" class="btn sm" id="vspk">Spoken replies: on</button>
+        <button type="button" class="btn sm" id="vtst">Test voice</button>
+        <button type="button" class="btn sm" id="vsnd">Sounds: on</button>
       </div>
     </div>
 
@@ -165,8 +160,8 @@
       <b>Focus timer</b>
       <div class="hud">
         <span id="tdisp">00:00</span>
-        <button class="btn sm pri" id="tbtn">Start focus</button>
-        <button class="btn sm" id="treset">Reset</button>
+        <button type="button" class="btn sm pri" id="tbtn">Start focus</button>
+        <button type="button" class="btn sm" id="treset">Reset</button>
       </div>
       <div class="meta" id="tmsg">Select a subject, then start a focus session.</div>
       <div class="stat">
@@ -179,20 +174,20 @@
     </div>
 
     <div class="con">
-      <div class="row" id="semRow" style="overflow-x:auto;flex-wrap:nowrap">
-        <button class="btn sm on" data-sem="0">All</button>
-        <button class="btn sm" data-sem="1">Sem 1</button>
-        <button class="btn sm" data-sem="2">Sem 2</button>
-        <button class="btn sm" data-sem="3">Sem 3</button>
-        <button class="btn sm" data-sem="4">Sem 4</button>
-        <button class="btn sm" data-sem="5">Sem 5</button>
-        <button class="btn sm" data-sem="6">Sem 6</button>
-        <button class="btn sm" data-sem="7">Sem 7</button>
-        <button class="btn sm" data-sem="8">Sem 8</button>
+      <div class="row" id="semf" style="overflow-x:auto;flex-wrap:nowrap">
+        <button type="button" class="btn sm on" data-sem="0">All</button>
+        <button type="button" class="btn sm" data-sem="1">Sem 1</button>
+        <button type="button" class="btn sm" data-sem="2">Sem 2</button>
+        <button type="button" class="btn sm" data-sem="3">Sem 3</button>
+        <button type="button" class="btn sm" data-sem="4">Sem 4</button>
+        <button type="button" class="btn sm" data-sem="5">Sem 5</button>
+        <button type="button" class="btn sm" data-sem="6">Sem 6</button>
+        <button type="button" class="btn sm" data-sem="7">Sem 7</button>
+        <button type="button" class="btn sm" data-sem="8">Sem 8</button>
       </div>
-      <form class="add" id="addForm">
-        <input type="text" id="subIn" placeholder="New subject name..." required>
-        <select id="semIn" aria-label="Semester">
+      <form class="add" id="add">
+        <input type="text" id="sub" placeholder="New subject name..." required>
+        <select id="sem" aria-label="Semester">
           <option value="1">Sem 1</option>
           <option value="2">Sem 2</option>
           <option value="3">Sem 3</option>
@@ -202,17 +197,17 @@
           <option value="7">Sem 7</option>
           <option value="8">Sem 8</option>
         </select>
-        <button class="btn pri" type="submit" id="addBtn">Add</button>
+        <button class="btn pri" type="submit">Add</button>
       </form>
-      <div id="subList" style="display:grid;gap:6px"></div>
+      <div id="subs" style="display:grid;gap:6px"></div>
     </div>
 
     <div class="con">
       <div class="row">
-        <button class="btn sm" id="expBtn" style="flex:1">Export backup</button>
+        <button type="button" class="btn sm" id="exp" style="flex:1">Export backup</button>
         <label class="btn sm pk" style="flex:1;text-align:center">
           Import backup
-          <input type="file" id="impIn" accept=".json">
+          <input type="file" id="imp" accept=".json">
         </label>
       </div>
     </div>
@@ -220,12 +215,12 @@
 
   <section class="card main" id="main">
     <div class="head">
-      <h2 id="curTitle">All files</h2>
-      <div class="row" id="subTools"></div>
+      <h2 id="cur">All files</h2>
+      <div class="row" id="tools"></div>
     </div>
 
-    <div class="drop" id="dropZone">
-      <div>Drop PDFs or notes here, or <label class="btn sm pri pk">Choose files<input type="file" id="fileIn" multiple accept=".pdf,image/*,.txt,.md,.doc,.docx"></label></div>
+    <div class="drop" id="drop">
+      <div>Drop PDFs or notes here, or <label class="btn sm pri pk">Choose files<input type="file" id="fin" multiple accept=".pdf,image/*,.txt,.md,.doc,.docx"></label></div>
     </div>
 
     <div class="tools">
@@ -316,25 +311,24 @@
   </section>
 </main>
 
-<!-- Viewer Modal -->
 <div class="modal" id="modal" role="dialog" aria-modal="true">
   <div class="bar">
     <b id="mTitle">Document</b>
-    <button class="btn sm" id="mOpen">Open in tab</button>
-    <button class="btn sm" id="mAsk">Ask AI</button>
-    <button class="btn sm del" id="mClose">Close</button>
+    <button type="button" class="btn sm" id="mOpen">Open in tab</button>
+    <button type="button" class="btn sm" id="mAsk">Ask AI</button>
+    <button type="button" class="btn sm del" id="mClose">Close</button>
   </div>
   <div id="pdfBox"></div>
   <div id="askp">
     <div class="row">
-      <button class="btn sm" data-pr="Summarize this document">Summarize</button>
-      <button class="btn sm" data-pr="List key points and formulas">Key points</button>
-      <button class="btn sm" data-pr="Explain this simply for exam revision">Explain simply</button>
+      <button type="button" class="btn sm" data-pr="Summarize this document">Summarize</button>
+      <button type="button" class="btn sm" data-pr="List key points and formulas">Key points</button>
+      <button type="button" class="btn sm" data-pr="Explain this simply for exam revision">Explain simply</button>
     </div>
     <div class="row">
       <input type="text" id="askIn" placeholder="Ask a question about this PDF..." style="flex:1">
-      <button class="btn sm pri" id="askGo">Ask</button>
-      <button class="btn sm del" id="askStop">Stop</button>
+      <button type="button" class="btn sm pri" id="askGo">Ask</button>
+      <button type="button" class="btn sm del" id="askStop">Stop</button>
     </div>
     <div id="askOut"></div>
   </div>
@@ -354,7 +348,6 @@
 
 <div class="toast" id="toast" role="status"></div>
 
-<!-- Fixed Bottom 5-Tab Navigation Bar -->
 <nav class="ss-bottom-nav" id="ssBottomNav" aria-label="Bottom Navigation">
   <button type="button" class="ss-nav-item on" data-nav="home">
     <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
@@ -380,17 +373,17 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
-<script src="app.js?v=16"></script>
-<script src="extras.js?v=16"></script>
-<script src="tools.js?v=16"></script>
-<script src="pdftools.js?v=16"></script>
-<script src="editpdf.js?v=16"></script>
-<script src="moretools.js?v=16"></script>
-<script src="qr.js?v=16"></script>
-<script src="home.js?v=16"></script>
+<script src="app.js?v=19"></script>
+<script src="extras.js?v=19"></script>
+<script src="tools.js?v=19"></script>
+<script src="pdftools.js?v=19"></script>
+<script src="editpdf.js?v=19"></script>
+<script src="moretools.js?v=19"></script>
+<script src="qr.js?v=19"></script>
+<script src="home.js?v=19"></script>
 <script>
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js?v=16').catch(function(){});
+  navigator.serviceWorker.register('sw.js?v=19').catch(function(){});
 }
 </script>
 </body>
