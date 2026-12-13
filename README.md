@@ -18,6 +18,19 @@ Study Shelf helps students keep notes, assignments, past papers, and textbooks o
 
 Built by **Akhil Yadav** as a student project.
 
+## 📸 App screenshots
+
+These screenshots are captured directly from the Study Shelf app.
+
+<p align="center">
+  <img src="./Screenshot_2026-12-14-00-14-09-87_40deb401b9ffe8e1df2f1cc5ba480b12.jpg" alt="Study Shelf app screenshot 1" width="48%" />
+  <img src="./Screenshot_2026-12-14-00-14-15-87_40deb401b9ffe8e1df2f1cc5ba480b12.jpg" alt="Study Shelf app screenshot 2" width="48%" />
+</p>
+<p align="center">
+  <img src="./Screenshot_2026-12-14-00-14-26-12_40deb401b9ffe8e1df2f1cc5ba480b12.jpg" alt="Study Shelf app screenshot 3" width="48%" />
+  <img src="./Screenshot_2026-12-14-00-14-39-88_40deb401b9ffe8e1df2f1cc5ba480b12.jpg" alt="Study Shelf app screenshot 4" width="48%" />
+</p>
+
 ---
 
 ## ✨ Features
