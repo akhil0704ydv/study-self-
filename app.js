@@ -169,8 +169,8 @@ const PALS={iron:'#f5b83d',thunder:'#ffd24a',gamma:'#7bea4a',guardian:'#e23b3b',
 function setPal(p){const r=document.documentElement;if(p==='auto')r.removeAttribute('data-pal');else r.setAttribute('data-pal',p);try{localStorage.setItem('ss-pal2',p)}catch(e){}
   $('themes').innerHTML=Object.keys(PALS).map(k=>`<button class="sw ${k===p?'on':''}" data-p="${k}" style="background:${PALS[k]}" aria-label="${k} theme" title="${k}"></button>`).join('')}
 $('themes').onclick=e=>{const p=e.target.dataset.p;if(p){setPal(p);snd('open')}};
-let sp='iron';try{sp=localStorage.getItem('ss-pal2')||'iron'}catch(e){}
-setPal(PALS[sp]?sp:'iron');
+let sp='midnight';try{sp=localStorage.getItem('ss-pal2')||'midnight'}catch(e){}
+setPal(PALS[sp]?sp:'midnight');
 let prot=null;
 function protect(){try{if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().then(ok=>{if(ok!==prot){prot=ok;say(ok?'Storage is protected on this device.':'Chrome did not mark storage as protected. Keep a backup.')}}).catch(()=>{})}}catch(e){}}
 /* HUD systems */
