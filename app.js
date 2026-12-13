@@ -182,12 +182,22 @@ const fmtT=ms=>{const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padS
 function saveLog(){try{localStorage.setItem('ss-log',JSON.stringify(log))}catch(e){}}
 function todayMs(){return Object.values(log[today()]||{}).reduce((a,b)=>a+b,0)}
 function topSub(){const d=log[today()]||{};let best=null,bv=0;for(const id in d)if(d[id]>bv){bv=d[id];best=id}const s=subjects.find(x=>x.id===best);return s?s.name:'-'}
-function stats(){$('stat').innerHTML=[['PDFs',files.length],['Subjects',subjects.length],['Storage',fmt(files.reduce((a,f)=>a+f.size,0))],['To revise',files.filter(f=>f.star).length],['Focus today',mins(todayMs()+(tStart?Date.now()-tStart:0))+' min'],['Top subject',topSub()]].map(([k,v])=>`<div>${k}<b>${esc(v)}</b></div>`).join('')}
+let studySessions=[];try{studySessions=JSON.parse(localStorage.getItem('ss-sessions')||'[]');if(!Array.isArray(studySessions))studySessions=[]}catch(e){}
+function saveSessions(){try{localStorage.setItem('ss-sessions',JSON.stringify(studySessions))}catch(e){}}
+function dayKey(d){return d.toISOString().slice(0,10)}
+function stats(){
+ const now=new Date(),todayKey=dayKey(now),week=Array.from({length:7},(_,i)=>{const d=new Date(now);d.setDate(d.getDate()-(6-i));const key=dayKey(d);return{key,label:d.toLocaleDateString([],{weekday:'short'}),ms:Object.values(log[key]||{}).reduce((a,b)=>a+b,0)}});
+ const todayCount=studySessions.filter(x=>x.date===todayKey).length;
+ const weekMs=week.reduce((a,x)=>a+x.ms,0)+(tStart?Date.now()-tStart:0);
+ const max=Math.max(1,...week.map(x=>x.ms));
+ const cards=[['PDFs',files.length],['Subjects',subjects.length],['Storage',fmt(files.reduce((a,f)=>a+f.size,0))],['To revise',files.filter(f=>f.star).length],['Focus today',mins(todayMs()+(tStart?Date.now()-tStart:0))+' min'],['Sessions today',todayCount],['Last 7 days',mins(weekMs)+' min'],['Top subject',topSub()]];
+ $('stat').innerHTML=cards.map(([k,v])=>`<div>${k}<b>${esc(v)}</b></div>`).join('')+`<div class="study-week" style="grid-column:1/-1"><strong>Last 7 days</strong><div style="display:flex;align-items:end;gap:8px;height:74px;margin-top:10px">${week.map(x=>`<div title="${x.label}: ${mins(x.ms)} min" style="flex:1;text-align:center;font-size:11px"><div style="height:${Math.max(4,Math.round(x.ms/max*48))}px;background:linear-gradient(180deg,#39d9ff,#2877ff);border-radius:5px 5px 2px 2px"></div><span>${x.label}</span></div>`).join('')}</div></div>`;
+}
 function say(t,me){const l=$('log');l.insertAdjacentHTML('beforeend',`<div>${me?'<b>&gt;</b> ':'<b>J</b> '}${esc(t)}</div>`);l.scrollTop=l.scrollHeight;if(!me){speak(t);snd(/did not catch|No subject|No PDF|No timer|Select a subject/.test(t)?'err':'ok')}}
 function tick(){const d=new Date(),h=d.getHours();$('clock').textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'});$('greet').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+', Akhil. All systems online.';if(tStart){$('tdisp').textContent=fmtT(Date.now()-tStart);if(d.getSeconds()%15===0)stats()}}
 tick();setInterval(tick,1000);
 function startTimer(){if(tStart){say('A session is already running.');return}const s=subjects.find(x=>x.id===cur);if(!s){say('Select a subject first, Akhil.');return}tStart=Date.now();tSub=s.id;$('tbtn').textContent='Stop and log';$('tinfo').textContent='Focusing on '+s.name;say('Focus session started on '+s.name+'.')}
-function stopTimer(){if(!tStart){say('No timer is running.');return}const ms=Date.now()-tStart,d=log[today()]=log[today()]||{};d[tSub]=(d[tSub]||0)+ms;saveLog();say('Session logged: '+mins(ms)+' min.');tStart=0;tSub=null;$('tbtn').textContent='Start focus';$('tdisp').textContent='00:00';$('tinfo').textContent='Select a subject, then start a focus session.';stats()}
+function stopTimer(){if(!tStart){say('No timer is running.');return}const ms=Date.now()-tStart,d=log[today()]=log[today()]||{};d[tSub]=(d[tSub]||0)+ms;studySessions.push({date:today(),subjectId:tSub,duration:ms});saveLog();saveSessions();say('Session logged: '+mins(ms)+' min.');tStart=0;tSub=null;$('tbtn').textContent='Start focus';$('tdisp').textContent='00:00';$('tinfo').textContent='Select a subject, then start a focus session.';stats()}
 $('tbtn').onclick=()=>tStart?stopTimer():startTimer();
 function run(raw){const c=raw.trim();if(!c)return;say(c,1);const lc=c.toLowerCase().replace(/[.,!?]+/g,'').replace(/^(?:hey jarvis|jarvis|please)\s+/,'').trim();let m;
   const findSub=n=>{const nm=s=>s.name.toLowerCase().replace(/[^a-z0-9 ]/g,'');n=n.replace(/^(?:the|subject)\s+/,'');return subjects.find(s=>nm(s)===n)||subjects.find(s=>nm(s).includes(n)||n.includes(nm(s)))||subjects.find(s=>nm(s).split(' ').some(w=>w.length>2&&n.split(' ').includes(w)))};
