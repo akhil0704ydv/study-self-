@@ -58,7 +58,7 @@
     { n: 'Compress PDF', d: 'Make a PDF file smaller', k: 'reduce size shrink email upload', s: 'More tools', id: 'msel', v: 'pc' },
     { n: 'SGPA and CGPA', d: 'Work out your grades', k: 'gpa result marks credits percentage', s: 'Student tools', id: 'tsel', v: 'sg' },
     { n: 'Attendance', d: 'How many classes you can miss', k: '75 percent bunk shortage', s: 'Student tools', id: 'tsel', v: 'at' },
-    { n: 'Compress or convert image', d: 'Make photos smaller, change format', k: 'resize jpg png webp reduce size', s: 'More tools', id: 'msel', v: 'im' },
+    { n: 'Compress, resize and convert image', d: 'Make photos smaller, change format', k: 'resize jpg png webp reduce size', s: 'More tools', id: 'msel', v: 'im' },
     { n: 'PDF to images', d: 'Save PDF pages as PNG', k: 'jpg picture convert', s: 'More tools', id: 'msel', v: 'p2i' },
     { n: 'Word counter', d: 'Words, characters, reading time', k: 'text count essay length', s: 'More tools', id: 'msel', v: 'wc' },
     { n: 'Unit converter', d: 'Length, mass, temperature, data', k: 'convert km miles kg celsius', s: 'More tools', id: 'msel', v: 'un' },
