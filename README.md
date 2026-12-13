@@ -1,108 +1,130 @@
 # Study Shelf
 
-A browser-based PDF organizer for college students. Keep all your notes, assignments, past papers and textbooks sorted **subject by subject**, shown as a shelf of books, with an Iron Man / Jarvis-style HUD.
+**A futuristic, offline-first study workspace for organizing PDFs, managing classes, tracking deadlines, and using built-in student tools.**
 
-Built by **Akhil**, B.Tech CSE (1st year), ABES Institute of Technology, Ghaziabad. Built with the help of Claude (Anthropic).
+<p align="center">
+  <a href="https://akhil0704ydv.github.io/study-self-/">
+    <img src="https://img.shields.io/badge/Open%20Study%20Shelf-Live%20App-1687ff?style=for-the-badge" alt="Open Study Shelf" />
+  </a>
+  <a href="https://github.com/akhil0704ydv/study-self-">
+    <img src="https://img.shields.io/badge/View%20Source-GitHub-24292f?style=for-the-badge&logo=github" alt="View source on GitHub" />
+  </a>
+  <a href="https://akhil0704ydv.github.io">
+    <img src="https://img.shields.io/badge/Developer-Portfolio-0ea5a4?style=for-the-badge" alt="Developer portfolio" />
+  </a>
+</p>
 
-## Screenshots
+Study Shelf helps students keep notes, assignments, past papers, and textbooks organized by subject. Its bookshelf-inspired interface is paired with a futuristic HUD, multiple themes, and an animated arc reactor.
 
-| Home shelf | PDF viewer |
-|:---:|:---:|
-| ![Home shelf](home.png) | ![PDF viewer](viewer.png) |
+Built by **Akhil Yadav** as a student project.
 
-| Themes | Class timetable |
-|:---:|:---:|
-| ![Themes](themes.png) | ![Class timetable](timetable.png) |
+---
 
-## Features
+## ✨ Features
 
-- Organize PDFs by subject and semester, with colour-coded subject books
-- Tag files by type: Notes, Assignment, Past paper, Textbook, Slides, Lab
-- Built-in PDF viewer (powered by PDF.js), star favourites, filter by semester
-- Class timetable: today's classes, next class, and one-click creation of class subjects
-- Focus timer for study sessions
-- Student tools: SGPA/CGPA calculator, attendance planner, marks target planner, scratchpad
-- More tools: word counter, text cleaner, JSON formatter, Base64, hash and password generators, image compressor, unit converter, PDF to images, PDF to text, page numbers and watermark, QR code maker, PDF compressor
-- Tool search with pinned favourites, so any tool is one tap away
-- Edit PDF: add text, draw, highlight and white-out on any page, then save
-- PDF tools: merge, extract/delete pages, rotate, images to PDF, text to PDF (all in your browser)
-- Deadlines and exams tracker with day countdown
-- Installable on your phone (PWA) and works offline after the first visit
-- Voice commands and spoken replies (browser speech APIs)
-- Multiple superhero-style themes, animated arc reactor, sound effects
-- Export / import backup as a JSON file
-- Works offline-first: all PDFs are stored **in your own browser** (IndexedDB). Nothing is uploaded to any server.
+### 📚 Study library
+- Organize PDFs by subject and semester with colour-coded subject books.
+- Tag files as Notes, Assignments, Past Papers, Textbooks, Slides, or Lab work.
+- Preview PDFs in the built-in PDF viewer, mark favourites, and filter by semester.
+- Export and import your library backup as a JSON file.
 
-## Run it
+### 🗓️ Planning and focus
+- Class timetable with today's classes and next-class information.
+- Focus timer for study sessions.
+- Deadlines and exam tracker with countdowns.
 
-No build step needed.
+### 🎓 Student tools
+- SGPA/CGPA calculator.
+- Attendance planner and marks target planner.
+- Scratchpad and other quick productivity utilities.
 
-1. Download or clone this repository
-2. Open `index.html` in Chrome (or any modern browser)
+### 🧰 PDF and utility tools
+- Edit PDFs with text, drawing, highlighting, and white-out tools.
+- Merge, extract, delete, and rotate PDF pages.
+- Convert images or text to PDF; convert PDF pages to images or text.
+- Additional utilities including a word counter, text cleaner, JSON formatter, image compressor, unit converter, QR code maker, and more.
+- Search tools and pin favourites for quick access.
 
-Or serve it locally:
+### ⚡ Experience
+- Installable Progressive Web App (PWA).
+- Offline-first use after the first visit.
+- Multiple superhero-inspired themes, animated arc reactor, and sound effects.
+- Voice commands and spoken replies using browser speech features.
+
+## 🔒 Privacy
+
+- PDFs and library data are stored in your browser using IndexedDB; they are not uploaded to a Study Shelf server.
+- Your library is local to the browser and device where you added it. Use **Export backup** to move it to another device.
+- Voice features use browser speech services; audio handling may depend on your browser and its provider.
+- A Content Security Policy restricts which resources the app can load.
+- Imported backups are checked before their data is used.
+- Do not commit passwords, API keys, or private documents to this repository.
+- See [SECURITY.md](SECURITY.md) for security reporting information.
+
+## 🚀 Run locally
+
+No build step is required.
+
+1. Clone or download this repository.
+2. Open `index.html` in a modern browser.
+
+Or start a local server:
 
 ```bash
 python3 -m http.server 8000
-# then open http://localhost:8000
 ```
 
-## Host it free (GitHub Pages)
+Then visit `http://localhost:8000`.
 
-1. Push this folder to a GitHub repository
-2. Go to **Settings -> Pages**
-3. Under **Branch**, choose `main` and `/ (root)`, then Save
-4. Your app will be live at `https://<your-username>.github.io/<repo-name>/`
+## 🌐 Deploy with GitHub Pages
 
-## Tech stack
+1. Open the repository's **Settings → Pages**.
+2. Under **Build and deployment**, select **Deploy from a branch**.
+3. Select the `main` branch and `/(root)` folder, then save.
+4. GitHub Pages will show the published site URL in the Pages settings.
 
-- HTML, CSS, vanilla JavaScript (no framework)
-- [PDF.js](https://mozilla.github.io/pdf.js/) for PDF rendering
-- IndexedDB and localStorage for storage
-- Web Speech and Web Audio APIs for voice and sound
+## 🛠️ Tech stack
 
-## Project structure
+- HTML, CSS, and vanilla JavaScript.
+- [PDF.js](https://mozilla.github.io/pdf.js/) for PDF rendering.
+- IndexedDB and localStorage for browser-side data.
+- Web Speech and Web Audio APIs for voice and sound features.
+- Service worker and web app manifest for PWA support.
 
-```
-study-shelf/
+## 📁 Project structure
+
+Main application files:
+
+```text
+study-self-/
 ├── index.html
 ├── style.css
 ├── app.js
-├── extras.js
-├── tools.js
-├── pdftools.js
 ├── editpdf.js
-├── moretools.js
-├── qr.js
+├── extras.js
 ├── home.js
-├── SECURITY.md
+├── moretools.js
+├── pdftools.js
+├── qr.js
+├── tools.js
 ├── sw.js
 ├── manifest.json
-├── README.md
+├── icon-192.png
+├── icon-512.png
+├── SECURITY.md
 ├── LICENSE
-└── home.png, viewer.png, themes.png, timetable.png (screenshots)
+└── README.md
 ```
 
-## Security and privacy
+The repository also contains supporting files and folders for the project.
 
-- Your PDFs and data stay in your own browser. Nothing is sent to a server.
-- A Content Security Policy limits which scripts, fonts and files the page may load.
-- Backup files are checked and cleaned before import, so a bad backup cannot inject code.
-- Libraries load from cdnjs at fixed versions. Voice commands use your browser's speech service, which may send audio to your browser vendor.
-- Do not put passwords, API keys or private documents in this repository.
-- See [SECURITY.md](SECURITY.md) to report a problem.
+## 🧭 Roadmap
 
-## Notes
+Ideas being explored:
+- Edit the timetable inside the app.
+- Search within PDFs.
+- Optional AI-powered question answering configured with the user's own API key.
 
-- Your PDFs live only in the browser you used to add them. Use **Export backup** to move them to another device.
-- The "Ask Claude about a PDF" button only appears when the app runs inside Claude. On GitHub Pages it stays hidden.
+## 📄 License
 
-## Roadmap
-
-- Edit the timetable inside the app
-- Search inside PDFs
-- Add your own AI question-answering using your own API key
-
-## License
-
-MIT, see [LICENSE](LICENSE).
+Released under the [MIT License](LICENSE).
