@@ -33,7 +33,7 @@ async function verifyHuman(token, secret, ip) {
   });
   if (!response.ok) return false;
   const result = await response.json();
-  return result.success === true;
+  return result.success === true && result.hostname === "akhil0704ydv.github.io";
 }
 
 export default {
