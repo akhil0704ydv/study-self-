@@ -335,6 +335,12 @@ document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closes
 $('books').addEventListener('click',()=>snd('open'));
 let sampleFn=null,askFile=null,askCtl=null;const TXT={};
 (async()=>{try{sampleFn=window.claude?await window.claude.use('sample'):null}catch(e){}$('mAsk').hidden=!sampleFn})();
+document.querySelectorAll('.ss-ai-prompt').forEach(btn=>btn.addEventListener('click',()=>{
+  const input=$('ssAiQuestion'),out=$('ssAiAnswer');
+  if(input){input.value=btn.getAttribute('data-ai-prompt')||'';input.focus()}
+  if(out)out.textContent='Prompt added. Secure AI connection setup is still required before answers can be generated.';
+}));
+
 async function pdfText(f,prog){if(TXT[f.id])return TXT[f.id];if(!curDoc)throw new Error('closed');const doc=curDoc,out=[];
   for(let i=1;i<=doc.numPages;i++){const p=await doc.getPage(i),c=await p.getTextContent();out.push(c.items.map(x=>x.str).join(' ').replace(/\s+/g,' ').trim());if(prog&&i%5===0)prog(i,doc.numPages)}
   TXT[f.id]=out;return out}
