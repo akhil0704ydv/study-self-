@@ -335,43 +335,6 @@ document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closes
 $('books').addEventListener('click',()=>snd('open'));
 let sampleFn=null,askFile=null,askCtl=null;const TXT={};
 (async()=>{try{sampleFn=window.claude?await window.claude.use('sample'):null}catch(e){}$('mAsk').hidden=!sampleFn})();
-const SS_AI_ENDPOINT='https://study-self-ai.akhil0704yadav.workers.dev';
-let ssAiConsent=false,ssAiBusy=false;
-document.querySelectorAll('.ss-ai-prompt').forEach(btn=>btn.addEventListener('click',()=>{
-  const input=$('ssAiQuestion'),out=$('ssAiAnswer');
-  if(input){input.value=btn.getAttribute('data-ai-prompt')||'';input.focus()}
-  if(out)out.textContent='Prompt added. Nothing is sent until you tap Ask assistant and confirm.';
-}));
-const ssAiAsk=$('ssAiAsk'),ssAiStatus=$('ssAiStatus');
-if(ssAiAsk){
-  ssAiAsk.disabled=false;
-  if(ssAiStatus)ssAiStatus.textContent='FREE AI CONNECTED';
-  ssAiAsk.addEventListener('click',async()=>{
-    if(ssAiBusy)return;
-    const input=$('ssAiQuestion'),out=$('ssAiAnswer'),question=input?input.value.trim():'';
-    if(!question){if(out)out.textContent='Type a question first.';if(input)input.focus();return}
-    if(question.length>1200){if(out)out.textContent='Please keep your question under 1,200 characters.';return}
-    if(!ssAiConsent){
-      const ok=confirm('Your typed question will be sent to Cloudflare Workers AI to generate an answer. No PDFs are sent. Do not include your name, contact details, passwords, or other private information. Continue?');
-      if(!ok)return;
-      ssAiConsent=true;
-    }
-    ssAiBusy=true;ssAiAsk.disabled=true;ssAiAsk.textContent='Thinking…';
-    if(out)out.textContent='Connecting to the free AI service…';
-    try{
-      const response=await fetch(SS_AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question})});
-      let data={};try{data=await response.json()}catch(e){}
-      if(!response.ok)throw new Error(data.error||('AI service returned '+response.status+'.'));
-      if(!data||typeof data.answer!=='string'||!data.answer.trim())throw new Error('The AI service returned an empty answer. Please try again.');
-      if(out)out.textContent=data.answer.trim();
-    }catch(error){
-      if(out)out.textContent=(error&&error.message)||'Could not reach the AI service. Check your connection and try again.';
-    }finally{
-      ssAiBusy=false;ssAiAsk.disabled=false;ssAiAsk.textContent='Ask assistant';
-    }
-  });
-}
-
 async function pdfText(f,prog){if(TXT[f.id])return TXT[f.id];if(!curDoc)throw new Error('closed');const doc=curDoc,out=[];
   for(let i=1;i<=doc.numPages;i++){const p=await doc.getPage(i),c=await p.getTextContent();out.push(c.items.map(x=>x.str).join(' ').replace(/\s+/g,' ').trim());if(prog&&i%5===0)prog(i,doc.numPages)}
   TXT[f.id]=out;return out}
