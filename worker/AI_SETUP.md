@@ -1,53 +1,67 @@
-# Study Shelf AI backend (deployment guide)
+# Study Shelf AI — free Cloudflare setup
 
-The public Study Shelf site is static GitHub Pages. **Never put an OpenAI API key in this repository or in browser JavaScript.** This folder contains a server-side Cloudflare Worker starter; it is not deployed or connected to the live app yet.
+This Worker uses Cloudflare Workers AI, not OpenAI. It does not need an OpenAI API key, a paid AI subscription, or a Turnstile secret.
 
-## Before deployment
+## Free-plan expectations
 
-Because API usage can incur charges and this project is being managed by a minor, an adult/parent or guardian should review and manage any provider account, payment settings, and deployment credentials. Do not create a paid account or add billing just to test this scaffold.
+- Cloudflare Workers AI is available on the Workers Free plan.
+- Cloudflare currently documents a shared allowance of 10,000 Neurons per day at no charge.
+- When the free allowance is exhausted on the Workers Free plan, further AI requests fail until the allowance resets; do not upgrade to a paid plan.
+- The selected model is `@cf/zai-org/glm-4.7-flash`, which Cloudflare lists as available on the Free plan.
+- Free Workers also have request and CPU limits. Availability and limits can change, so check Cloudflare's current pricing page before deployment.
 
-## Architecture
+Official references:
+- https://developers.cloudflare.com/workers-ai/platform/pricing/
+- https://developers.cloudflare.com/workers-ai/models/glm-4.7-flash/
+- https://developers.cloudflare.com/workers/platform/pricing/
 
-1. Browser displays a clear notice and asks the student to choose when to send a question.
-2. Cloudflare Turnstile helps prevent automated abuse.
-3. The Worker accepts only the configured Study Shelf origin, checks request size and question length, verifies the Turnstile token, and calls the OpenAI Responses API.
-4. The API key and Turnstile secret remain Worker secrets. The Worker does not log questions or answers and asks the API not to store the response.
-5. The browser receives only the answer text. PDF contents are not included in this first version.
+## What this Worker does
 
-CORS is not authentication. Before public launch, configure a Cloudflare rate-limiting rule for the Worker route and set usage limits/alerts with the provider. Do not treat the origin check or Turnstile alone as a spending limit.
+1. Accepts only requests whose browser Origin matches the Study Shelf website.
+2. Accepts POST JSON with one question, limited to 1,200 characters.
+3. Applies a small best-effort per-instance request throttle.
+4. Calls Cloudflare Workers AI using its native `AI` binding.
+5. Does not log prompts, send PDF contents, or require API keys.
+6. Returns only the generated answer to the browser.
 
-## Files
+Important: CORS and the in-memory throttle are not strong authentication or a global rate limit. The Cloudflare Free AI daily allocation is the no-charge usage ceiling. Do not change the account to a paid plan to get more usage.
 
-- `ai.js`: Worker request handler.
-- `wrangler.toml`: deploy configuration template.
+## Deploy from the Cloudflare dashboard
 
-## Configuration
+An adult/parent or guardian should help review the account setup and service terms.
 
-Set these Worker variables:
+1. Sign in to https://dash.cloudflare.com/
+2. Open **Workers & Pages** and create a Worker named `study-shelf-ai`.
+3. Choose the option to edit/deploy code, then paste the contents of `ai.js`.
+4. In the Worker settings, open **Bindings** and add a **Workers AI** binding:
+   - Variable name: `AI`
+5. Add this environment variable:
+   - Name: `ALLOWED_ORIGIN`
+   - Value: `https://akhil0704ydv.github.io`
+6. Deploy and test the Worker. No API token or secret needs to be created for the native AI binding.
 
-- `ALLOWED_ORIGIN`: `https://akhil0704ydv.github.io`
-- `OPENAI_MODEL`: a model available to the adult-managed API project.
+Alternatively, use Wrangler from this folder:
+```bash
+npx wrangler deploy
+```
+The included `wrangler.toml` declares the AI binding and allowed website origin.
 
-Set these as encrypted Worker secrets, never as plain variables:
+## Testing and frontend connection
 
-- `OPENAI_API_KEY`
-- `TURNSTILE_SECRET`
+The public Study Shelf assistant is intentionally not connected yet. After deployment, copy the Worker URL and configure it in the frontend. Before enabling the Ask button, add a clear notice that a submitted question is sent to Cloudflare's AI service. Ask only when the student explicitly presses the button. Do not include PDFs or personal information in this first version.
 
-Create a Turnstile site/widget for the Study Shelf page and keep its site key public in the browser only when frontend integration is added. The secret key belongs only in the Worker.
-
-## Deployment checklist
-
-1. Have an adult review the provider terms, privacy implications, and possible usage costs.
-2. Create and configure the Cloudflare Worker from this folder using the official Cloudflare dashboard or Wrangler.
-3. Add the two secrets and the two variables above.
-4. Configure a strict rate limit on the Worker route and a usage budget/alert where available.
-5. Test invalid origin, missing token, oversized body, invalid token, and successful test question.
-6. Only then connect the Study Shelf button. Show a clear notice that the question is sent to an external AI provider before the student submits it.
+Test:
+- OPTIONS preflight from the Study Shelf origin.
+- POST with a valid short question.
+- Missing/oversized question.
+- Request from a different Origin.
+- Throttling and free-allocation exhaustion behavior.
 
 ## Current status
 
-- Backend starter: prepared in the repository.
-- Backend deployment: not done.
-- API credentials: not added.
+- Worker code: prepared for Cloudflare Workers AI.
+- OpenAI key: not required.
+- Turnstile: not required in this first free version.
+- Cloudflare deployment: not done.
 - Frontend connection: not enabled.
-- PDF upload/context: intentionally not implemented.
+- PDF context: not sent.
