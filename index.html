@@ -35,7 +35,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=Orbitron:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=30">
+<link rel="stylesheet" href="style.css?v=31">
 <script>
 (function(){
   try {
@@ -91,6 +91,36 @@
       <span class="meta" id="pwr">SUIT POWER · ONLINE</span>
     </div>
   </div>
+
+  <section class="ss-dashboard" aria-labelledby="ssDashboardTitle">
+    <div class="ss-dashboard-heading">
+      <div><p class="ss-section-kicker">YOUR STUDY AT A GLANCE</p><h2 id="ssDashboardTitle">Study dashboard</h2></div>
+      <span class="ss-live-pill">LOCAL DATA</span>
+    </div>
+    <div id="ssDashboardStats" class="stat ss-dashboard-stats" aria-live="polite">
+      <div class="ss-dashboard-loading">Loading your study snapshot…</div>
+    </div>
+  </section>
+
+  <section class="ss-ai-panel" id="ssAiAssistant" aria-labelledby="ssAiTitle">
+    <div class="ss-ai-heading">
+      <div><p class="ss-section-kicker">YOUR LEARNING COMPANION</p><h2 id="ssAiTitle">AI Study Assistant</h2></div>
+      <span class="ss-ai-status" id="ssAiStatus">Secure connection needed</span>
+    </div>
+    <p class="ss-ai-intro">Get concepts explained simply, plan revision, or practise a topic. Your question is not sent anywhere until an AI service is connected.</p>
+    <div class="ss-ai-prompts" aria-label="Suggested questions">
+      <button type="button" class="ss-ai-prompt" data-ai-prompt="Explain a difficult concept to me in simple steps, with one example.">Explain a concept</button>
+      <button type="button" class="ss-ai-prompt" data-ai-prompt="Create five beginner-friendly practice questions on a topic I choose, with answers hidden until I ask.">Practice questions</button>
+      <button type="button" class="ss-ai-prompt" data-ai-prompt="Help me make a realistic 30-minute revision plan for one subject.">Make a revision plan</button>
+    </div>
+    <label class="ss-ai-label" for="ssAiQuestion">What would you like help with?</label>
+    <textarea id="ssAiQuestion" rows="2" maxlength="1200" placeholder="For example: Explain binary search with a simple example…"></textarea>
+    <div class="ss-ai-actions">
+      <span class="ss-ai-note">AI answers will be enabled after secure backend setup.</span>
+      <button type="button" id="ssAiAsk" class="ss-ai-ask" disabled>Ask assistant</button>
+    </div>
+    <div id="ssAiAnswer" class="ss-ai-answer" role="status" aria-live="polite">The assistant interface is ready. The secure AI connection is the next setup step.</div>
+  </section>
 
   <div class="ss-dual-row">
     <button type="button" class="ss-tile-btn" id="ssBtnAllTools">
@@ -367,7 +397,7 @@
 
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
-<script defer src="app.js?v=30"></script>
+<script defer src="app.js?v=31"></script>
 <script defer src="extras.js?v=30"></script>
 <script defer src="tools.js?v=30"></script>
 <script defer src="pdftools.js?v=30"></script>
