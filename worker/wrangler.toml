@@ -2,6 +2,8 @@ name = "study-shelf-ai"
 main = "ai.js"
 compatibility_date = "2026-12-14"
 
+[ai]
+binding = "AI"
+
 [vars]
 ALLOWED_ORIGIN = "https://akhil0704ydv.github.io"
-# Set OPENAI_MODEL in the Worker environment after an adult reviews the provider setup.
