@@ -704,3 +704,8 @@ html.ss-mobile-layout .ss-status-row #pwr { font-size: 10px; }
 .ss-dashboard-stats .study-week{grid-column:1/-1}
 .ss-dashboard-loading{color:var(--mute);font-size:13px}
 @media(max-width:700px){.ss-dashboard{margin:0 12px;padding:15px}.ss-dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Accessibility polish: keep keyboard focus clear across dynamically rendered tools. */
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(hover:none){.btn,.ss-bottom-nav a,.ss-bottom-nav button{min-height:44px}}
